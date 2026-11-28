@@ -1,8 +1,20 @@
 {
   "channel_id": "UCIQEfxF2j364cyvR0f3Tmzg",
   "channel_name": "山陰中央テレビ（TSK）",
-  "updated_at": "2026-11-26T23:32:35.857415",
+  "updated_at": "2026-11-28T22:04:07.043750",
   "videos": [
+    {
+      "id": "AEDQl37ks7c",
+      "title": "「山陰TECH MAKERS」#5　鳥取湖陵高校　電子機械科",
+      "description": "",
+      "publishedAt": "2026-11-28T12:00:25+00:00",
+      "thumbnails": {
+        "default": {
+          "url": "https://i2.ytimg.com/vi/AEDQl37ks7c/hqdefault.jpg"
+        }
+      },
+      "url": "https://www.youtube.com/watch?v=AEDQl37ks7c"
+    },
     {
       "id": "lqosdj6bSS4",
       "title": "【ソノタネ2.0】#28～島根トヨペット～",

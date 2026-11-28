@@ -1,8 +1,32 @@
 {
   "channel_id": "UCXwz4wdczQnOfL8RAUC8Ibg",
   "channel_name": "itvあいテレビ",
-  "updated_at": "2026-11-27T23:17:12.490348",
+  "updated_at": "2026-11-28T22:04:30.936567",
   "videos": [
+    {
+      "id": "6n2PnHM5O9w",
+      "title": "愛媛のニュース(11月28日)",
+      "description": "",
+      "publishedAt": "2026-11-28T11:31:53+00:00",
+      "thumbnails": {
+        "default": {
+          "url": "https://i3.ytimg.com/vi/6n2PnHM5O9w/hqdefault.jpg"
+        }
+      },
+      "url": "https://www.youtube.com/watch?v=6n2PnHM5O9w"
+    },
+    {
+      "id": "u1qFYKBJZTE",
+      "title": "【突撃！古野拓巳の裏バイクス★シーズン2】玉木 祥護選手編",
+      "description": "",
+      "publishedAt": "2026-11-28T01:00:26+00:00",
+      "thumbnails": {
+        "default": {
+          "url": "https://i2.ytimg.com/vi/u1qFYKBJZTE/hqdefault.jpg"
+        }
+      },
+      "url": "https://www.youtube.com/watch?v=u1qFYKBJZTE"
+    },
     {
       "id": "ECrnp5gsvuU",
       "title": "愛媛のニュース(11月27日)",

@@ -1,8 +1,20 @@
 {
   "channel_id": "UCG8ze26AvirHm4XpBVz7rdA",
   "channel_name": "KTS鹿児島テレビ",
-  "updated_at": "2026-11-25T23:31:20.699224",
+  "updated_at": "2026-11-28T22:04:19.386204",
   "videos": [
+    {
+      "id": "MWOGL1s2jT0",
+      "title": "【わんにゃんプラスかごしま】「ハンデがあっても」",
+      "description": "",
+      "publishedAt": "2026-11-28T08:45:09+00:00",
+      "thumbnails": {
+        "default": {
+          "url": "https://i2.ytimg.com/vi/MWOGL1s2jT0/hqdefault.jpg"
+        }
+      },
+      "url": "https://www.youtube.com/watch?v=MWOGL1s2jT0"
+    },
     {
       "id": "4FKbk0FO7zg",
       "title": "河内あづきの鹿児島あっちこっち　シーズン2 　11月25日(水)",
