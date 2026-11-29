@@ -11,6 +11,7 @@ export const groups = [
       ["custom-unclejimlearnjapanesebymusic","UNCLE JIM 聽歌學日文 LearnJapanesebymusic",[["A7iQNvYYnMo","【UNCLE JIM聽歌學日文】五月天 feat. 岡野昭仁(色情塗鴉)《SONG FOR YOU》(後來的我們 日文版) #MAYDAY #メイデイ #岡野昭仁 #ポルノグラフィティ #聽歌學日文"],["47tpOvlY3Nc","【UNCLE JIM聽歌學日文】和田光司《Butter-Fly》#數碼寶貝 #數碼暴龍 #デジモン #Digimon #和田光司 #不死蝶のアニソンシンガー #BUTTERFLY #聽歌學日文"],["Qokng0DhATM","【UNCLE JIM聽歌學日文】南方之星(サザンオールスターズ)《真夏の果実》 #サザンオールスターズ #桑田佳祐 #真夏の果実 #張學友 #每天愛你多一些 #南方之星 #聽歌學日文"],["JdN9i3GcRKo","【UNCLE JIM聽歌學日文】CHAGE and ASKA《男と女》(男與女) #荻野目洋子 #恰克與飛鳥 #chageandaska #周華健 #葉蒨文 #讓我歡喜讓我憂 #情人知己 #聽歌學日文"],["7lT0AEsF_7Y","【UNCLE JIM聽歌學日文】學習五十音-GRe4N BOYZ《あいうえおんがく♬》#聽歌學日文 #日語學習 #learnjapanesebymusic #五十音 #gre4nboyz"],["JlICkvWHvsU","【UNCLE JIM聽歌學日文】《犬のおまわりさん》（小狗巡警）いっちー＆なるver. #聽歌學日文 #日語學習 #learnjapanese #いっちー＆なる #ボンボンアカデミー #日本童謠"]]],
       ["custom-speakjapanesenaturally","Speak Japanese Naturally",[["7nHp9xcmHsI","Why Are Seeded Grapes Sweeter? | Japanese Listening Practice"],["S4xz1Nrxgzw","Visiting Japanese Pottery Studios| Japanese Listening Practice"],["BMqqIz7H8Bg","A Day Driving Around Yakushima Island | Japanese Listening Practice"],["edlrMnE1s_Y","A Tough 10-Hour Trek on Japan's Yakushima Island | Japanese Listening Practice"],["Tt_9_BVXdwk","A Day Traveling to a Remote Island in Japan | Japanese Listening Practice"],["a0KSNfCYt7M","Create Your Japanese Brain!"]]],
       ["custom-yuyu_japanese_podcast","YUYUの日本語Podcast",[["-7D3S2GOfPk","【会話】日本人の話はどこで終わるの？/ How to Know When a Japanese Person Is Done Talking 【Japanese Conversation Skill】"],["me7R3HiWNZs","話すのが上手になる学生と、教えるのが上手な先生の話 (Japanese Radio for Listening practice)"],["bx1XxQXtxxI","Native japanese listening || #132 YUYUの日本語RADIO -コメントを読みながら、フリートーク！-"],["DHxXyRy6QDE","スペイン語を話すメリット (Japanese Radio for Listening practice)"],["1EwwYjEUDnE","【Q＆A】会話の練習 50の質問(15秒バージョン)/ 50 Q＆A Japanese Speaking Practice"],["HxV2bjLAdOg","【Q＆A】会話の練習 50の質問(3秒バージョン)/ 50 Q＆A Japanese Speaking Practice"]]],
+      ["custom-onomappu","Onomappu",[["n0zvXwqZD_0","How to Know If Someone Likes You"],["LVMGJ39_fgE","Do You REALLY Know How to Use “Rero Rero”? | JoJo"],["uac9MGMD2gE","The Best Card Game to Practice Japanese | Collab with Ella Freya and Joshua"],["fYKODK5xI-0","How to Never Confuse Japanese Adjectives Again | i- and na-Adjectives"],["DArkWh2e6a4","Testing a Native Japanese Speaker’s Japanese!"]]],
     ]],
     ["学校・日本語教育", [
       ["custom-tokyofuji_languagecollege","TokyoFuji_LanguageCollege",[["Teeh7YtS4Qs","2025年度入学式　東京富士語学院"],["ymm05MR3Yjo","2025年度卒業式"],["_AcJsYN1Dp4","2024年度卒業式　東京富士語学院"],["DjcWL7dpYQA","JAPANESE LANGUAGE COLLEGE -Entrance Ceremony  入学式　April 2023"],["Dk6IYunBk2Q","Off-school learning  Tokyo sky tree"],["fT9wMSdMkEI","防災体験　本所防災館"]]],
@@ -21,6 +22,10 @@ export const groups = [
       ["custom-harimaya884","はりまや気ままに旅チャンネル",[["loDnfxQIyqc","【快適】日本のブルートレインはタイで生きていた！バンコク行き夜行列車に乗る"],["9RNQZ063118","日本が贈ったバスが走る街？ラオスの首都ヴィエンチャンを半日観光"],["deG6OcNES8A","【ラオス】細長すぎる船でメコン川クルーズ！古都ルアンパバーンを観光する"],["d5jLNEXqrRU","ラオスの山奥なのに、ほぼ中国！？違和感だらけの国境越え高速鉄道に乗ってみた！"],["qLgcLT0cI0c","中国奥地にこんな大都市が！？謎の街・昆明を歩いてみた！"],["rRGfzWl5h48","【超過酷】日本から日帰りでインドに行くとこうなります……【0泊タージマハル】"]]],
       ["custom-toyamatv","富山の遊び場!TV",[["MlTC3EXTOtw","【車中泊】女ひとり真冬の富山で寒ブリをデリカD:5で食べる"],["OvcUI5yMm2s","【富山】新湊曳山祭が感動の1泊2日ドキュメントで最高すぎた"],["3-64JISpOpU","【過酷】新潟→群馬へ伝説の廃道 国道291号がスリル満点で異世界すぎた"],["KF_u0l1nm5c","【過酷】長すぎる国道9号を走破したら弾丸3日で体力が限界を迎えた"],["cBApwoWU3VY","ついに新車を購入しました"],["l7jC0dqm_EE","【過酷】新潟→福島まで国道49号で日本横断したら1泊2日で大変すぎた【総集編】"]]],
       ["custom-yuuka_chan815","鈴木優香",[["ItDWTQaTUB0","【茨城→北海道】レストランがないカーフェリーで18時間、自販機メシだけの船旅は正直..."],["em5iiJutAxA","軽バンで行く秋の高尾山、初めての女1人紅葉ハイキングで…"],["ydtfA10kiII","ついにスタートですっ🌟"],["kH1_axlnd4A","【愛媛】日本一人気な観光列車「伊予灘ものがたり」に初めて乗車、評判よりも正直..."],["8zAlfTHAf-M","【神戸→高松】深夜1時に出航するフェリーに乗船、ベッド付き完全個室なのにこの値段..."],["5_S6tziGWXw","旅先から配信中🫶🏻"]]],
+    ]],
+    ["鉄道・乗り物旅", [
+      ["custom-suit-travel","スーツ / Suit Channel",[["1L0KkG5KUCk","【東京モノレール】遅くても「普通」に乗るべき理由"],["zlJLlz-efQs","【台湾→東京】マイルでJALのビジネスクラスに乗ってみた！"],["vk2bVemnneQ","【たった一駅で終点】和田岬線に乗ってみた！"],["xzWthRNtjOg","【大阪名物】あべのハルカスでオムライス食ってみた！"],["0Y6I3ySiwTk","【これが通勤ルート！？】神戸の登山通勤電車に乗ってみた"],["QhmAtgpX-gI","見たことない赤いSuica使ってみた！"]]],
+      ["custom-saionji-travel","西園寺",[["J-iD3vLFftI","【この先、危険】群馬県には何がある⁉︎ 1泊2日の弾丸旅行！【グンマー帝国】"],["9dWAFuIO1TM","【超過酷】日本最恐の秘境駅で”24時間”生活してみた！"],["EF0ZDlVADnU","【予告】日本全国使って壮大なイス取りゲームしてみた"],["ACKggqGAXNk","終電から始発まで”誰もいない”大阪を全力で旅行してみた！"],["qIfsM3eh8wA","関西と関東の”境目”には何がある？ガチで行ってみたら面白すぎた...！"],["5h2ECDLKp4U","【過酷】朝9時に大阪に着ける”最も離れた場所”はどこ？エクストリーム出勤対決！"]]],
     ]],
   ]],
   ["鉄道・交通", [
@@ -76,6 +81,9 @@ export const groups = [
     ["ゲーム", [
       ["custom-hikakintv","HikakinTV",[["weNp_LGxJP0","一瞬で矛盾するヒカキン 😂😂 #GTA6"],["Wme2UD8Q1Eo","【GTA6】善良な市民 ヒカキンのグラセフ6実況生配信 【Day3】〜手配度６目指すぞ〜"],["o_DfVocUZRY","遺体を海に隠すヒカキン 💀💀 #GTA6"],["oZnTu3Tm9tE","【GTA6】善良な市民 ヒカキンのグラセフ6実況生配信 【Day2】ストーリー進めるぞ"],["CvNu8ORiB0A","人の心がないヒカキン 💀💀 #GTA6"],["GJVg7Jht1WU","あれから12年。ただいまグラセフ【GTA6】"]]],
     ]],
+    ["ゲーム実況", [
+      ["custom-onija-otouto","兄者弟者",[["Yk5eOnLd0hw","【GTA VI】筋トレのし過ぎで生まれた化物【ピックアップ】"],["ZsDIdngWXmI","【GTA VI】元気すぎるお婆ちゃん達に困惑する弟者【ピックアップ】"],["J9pbobhaOdY","【ZED ZONE 】ゾンビだらけの世界でも協調性がない３人【ピックアップ】"],["CFRa6zkJEWk","【異変車道】夜の峠道で異変探し【弟者,ちん】"],["auIjaxeD8c0","【GTA VI】ゲーム内での生活をただただ満喫する弟者【ピックアップ】"],["g_go-ALBs_w","※再アップ #3【GTA VI】おとじゃの一日【弟者】"]]],
+    ]],
   ]],
   ["アニメ公式", [
     ["公式アニメ・作品", [
@@ -83,6 +91,45 @@ export const groups = [
       ["custom-atashinchi","あたしンち公式チャンネル",[["6bOB7YW0kIc","㊗️登録者100万人達成！表彰式に母登場🎉YouTube Fanfest Japan 2024 | あたしンち"],["hY62L93bmeY","ユズ、深夜の男飯「ベビースターチャーハン」編 | あたしンち×ベビースターラーメンのおいしい食べ方♪ | あたしンち"]]],
       ["custom-doraemon_f_channel","ドラえもん __ 藤子・F・不二雄チャンネル",[["j02JOCxbRoU","『映画ドラえもん のび太の絵世界物語』スペシャルPV～あいみょん主題歌ver.～"],["ZDKWPP853ns","『映画ドラえもん のび太の絵世界物語』予告映像【2025年3月7日(金)公開】"],["w74PjTG5AIM","【挿入歌入り最新予告映像】『映画ドラえもん のび太の絵世界物語』【2025年3月7日(金)公開】"],["8zu6iSvyBpc","【15秒映像サンドウィッチマン篇】『映画ドラえもん のび太の絵世界物語』【2025年3月7日(金)公開】"],["wM826ygRXeI","【15秒映像スケール篇】『映画ドラえもん のび太の絵世界物語』【2025年3月7日(金)公開】"]]],
       ["custom-tmsanimejp","TMSアニメ公式チャンネル",[["hW_5DiFZTFs","『アオのハコ』🏸🏀 大喜からおはようボイスが届いています☀️ #アニハコ #bluebox"],["oXX1DI64iIg","TVアニメ『魔法騎士レイアース』第9話「叶わぬ望み」予告／毎週水曜よる11時45分～放送中！（一部地域を除く）"],["ru9NjLGaKdo","TVアニメ『アオのハコ』Season2 第33話「1月4日」次回予告│Blue Box Season 2 Episode 33 Preview (2026)"],["GvbIuGxkFdA","花山、武蔵へ刀を返すッッ！『刃牙道』第2クール第21話より│Netflixにて世界独占配信中ッッ！ BAKI-DOU"],["7Jx2CEHtabM","だめだ！今 よけたら二人に当たる！/TVアニメ『魔法騎士レイアース』第8話「真の魔法騎士」"],["Fs4YBto7NqM","次会ったら…｜アオのショートバコ｜TVアニメ『アオのハコ』第32話より  #アニハコ #bluebox"]]],
+    ]],
+  ]],
+  ["教養・科学", [
+    ["クイズ・知識", [
+      ["custom-quizknock","QuizKnock",[["08iPkX_g7i8","【なぜわかる】文字を輪切りにして順に出してみた【なぜかわかる】"],["Bv75JWUlqPw","【独特の遊び】どのWikipediaの記事かバレないようにキーワードを開けろ！【黒ひげWiki一発】"],["hcp8zWlPY3o","月の模様早わかりクイズ〜団子を食べるとヒントが増える〜"],["iLD3u452iCE","【意外とムズい】クイズの答えが載ってる広辞苑のページを一発で開け！【ふせん黒ひげ】"],["blT0lRalHOQ","嘘クイズには答えちゃダメ！疑心暗鬼フラッシュクイズ！"],["cok24dHXcNA","【超難関】灘中入試算数で灘中出身のクイズ王と対決！"]]],
+    ]],
+    ["数学・物理", [
+      ["custom-yobinori","予備校のノリで学ぶ「大学の数学・物理」",[["8jg8Zgxs7SY","聞いてください、リーマン予想が証明された可能性が極めて高いです"],["cNQL6lKTsCM","理系がモヤモヤする言葉@九州大学【フリップネタ】"],["TfXH-Dv1NPc","【大学物理】電磁気学入門⑤(静電エネルギー)"],["BzaqKCiOeUE","文系科目を勉強中の理系が思ってしまうこと【フリップネタ】"],["Lueb5pgoU9Y","【特別企画】野村泰紀先生に自身の研究について聞いてみた"],["xYONaRS4OY4","日常に溢れる！面白くて難しい\"ひも\"の物理学【学術対談】"]]],
+    ]],
+    ["社会・時事", [
+      ["custom-nakata-university","中田敦彦のYouTube大学 - NAKATA UNIVERSITY",[["CBPJaMCuKow","【トランプ共和党】米中間選挙で歴史的大敗…トランプ政権の誤算とアメリカの大転換期"],["vVOg6hKmQwY","【AIとサイバー攻撃】大企業を襲う新時代の犯罪...技術革新の裏で生まれた脅威と個人の防衛策"],["qh5t4WMroyU","【消費減税】食料品8%→1%で物価高から救われる？2年限定の裏側と高市首相の変節"],["hmir93NorKo","【簗農水大臣辞任】辞任では終わらない！「予算と選挙」をめぐる公職選挙法違反疑惑"],["azx8Up-cSWA","【dotsでAI秘書革命】ChatGPTの新機能！あらゆる業務を丸ごと任せる大AIエージェント時代の到来"],["XzxcwxHSeno","【こどもNISAで学費準備】受付開始！長期投資で家計を守る新制度を徹底解説"]]],
+    ]],
+  ]],
+  ["グルメ・料理", [
+    ["家庭料理", [
+      ["custom-koh-kentetsu","Koh Kentetsu Kitchen【料理研究家コウケンテツ公式チャンネル】",[["oK0ecczFURc","サバの缶詰でお手軽絶品！ボリューム満点！ゆず香るサバ缶の南蛮漬けの作り方"],["lFrRK_Iu7GI","キムチと玉ねぎだけで大満足！フライパンひとつで作る絶品キムチチヂミの作り方"],["7eS9_jvbt1M","パサつかない！しっとりふわふわ！鶏むね肉ときゅうりのおかずサラダの作り方"],["lBUG0vzCYBI","【包まない・火を使わない！】器ひとつで混ぜてレンジで完成！茶わん餃子の作り方"],["Xs_XMHd3SfI","【さつまいも消費】秋のおやつに！チーズがとろ〜り！もちもち絶品「さつまいも餅」の作り方"],["ZpZLkoFkMDA","フライパンで簡単完成！ヘルシーおやつ！さつまいもチーズ蒸しパンの作り方"]]],
+      ["custom-yukari-kitchen","料理研究家ゆかりのおうちで簡単レシピ / Yukari's Kitchen",[["ptuxA7squtM","白菜のとろとろ煮｜豚こま肉で簡単＆節約！白菜がとろとろ旨みたっぷり！ご飯泥棒おかずレシピ！作り置き・お弁当にも◎【白菜レシピ・豚肉レシピ・簡単レシピ・おかず・作り置き・お弁当】【料理研究家ゆかり】"],["ZFwjY0dsU1w","シュトーレン風パウンドケーキ｜発酵なし＆ホットケーキミックスで超簡単！混ぜて焼くだけで作れる絶品クリスマスお菓子レシピ【クリスマスレシピ・ホットケーキミックス・簡単レシピ・おやつ】【料理研究家ゆかり】"],["UIEsQjAnrJY","れんこん焼きシュウマイ｜包まない！丸めて焼くだけで超簡単！シャキッと食感でご飯もすすむ絶品おかず！お弁当にもおすすめ！【れんこんレシピ・焼売・簡単レシピ・おかず・作り置き・お弁当】【料理研究家ゆかり】"],["qoB1x35-j2w","じゃがいものそぼろ煮｜じゃがいもと玉ねぎで超簡単！とろとろ＆ホクホクで旨みたっぷり！ご飯がすすむ絶品節約おかずレシピ【じゃがいもレシピ・玉ねぎレシピ・簡単レシピ・おかず・作り置き】【料理研究家ゆかり】"],["LLjTw1pAwzM","ふわとろ中華スープ｜野菜たっぷり！簡単なのに旨味たっぷり！ヘルシーで大満足！体が温まる絶品スープの作り方！【スープレシピ・ヘルシーレシピ・野菜レシピ・卵レシピ・簡単レシピ】【料理研究家ゆかり】"],["oJCZ_EwyYuA","鶏肉の味噌漬け焼き｜漬けて焼くだけで簡単！ご飯が止まらないやみつき鶏肉おかず！作り置き・お弁当にもおすすめ！【鶏肉レシピ・キャベツ・簡単レシピ・おかず・おつまみ・作り置き・お弁当】【料理研究家ゆかり】"]]],
+      ["custom-ryuji-recipes","料理研究家リュウジのバズレシピ",[["-nPJgFG5ODw","税込158円で鬼バズってるセブンの痩せ飯について"],["shbDMvWczFs","視聴者にスゲエやつが居ました。"],["pKfZsuy1wBg","料理人を唸らせた本当に美味しいペペロンチーノ"],["kZU0RfYNAp8","ネットでバズりすぎた天ぷらの揚げ方について"],["v_q2xhg8JEQ","セブンで一番旨いし安いと言われてるこれについて"],["uuuUM6_ZGSQ","材料たった二つ。虚無チキン"]]],
+    ]],
+    ["魚さばき・料理", [
+      ["custom-kimagure-cook","きまぐれクックKimagure Cook",[["cxJW8ArNsBk","【輝きすぎ】朝5時の市場でとんでもない魚みーつけた！買います。【㌔17000】"],["0-J9vjRZW0c","【良い店巡り】かに市　さんで飲む。"],["Pr47n11RMv4","年に一度だけ許される、カニの食べ方。"],["FtAKbPH55Ts","うお一番 1年を迎えての状況。2号店の公開！"],["czCcdb-bfgQ","さふじが職質された内容がやばすぎました。"],["LpP_PYbIsxw","【１尾１万円】猛毒の棘を持つ食用のナンヨウハギのお味は・・・？"]]],
+    ]],
+  ]],
+  ["園芸・DIY", [
+    ["園芸・ガーデニング", [
+      ["custom-kamen-garden","「カーメン君」ガーデンチャンネル",[["tvTVzd0JTIQ","【皆んな知らない】この植物は日陰で育てると段違いに美しくなります　陰樹７選　　　　　　　　【園芸超人カーメン君】【ガーデニング】【初心者】"],["M7c5LGFh8Ek","【6年ぶりの再会】ローズソムリエと呼ばれる男に会いに来た　　【園芸超人カーメン君】【京阪園芸】【小山内健】"],["9K1r9LHYTLM","これはもう使えないので今すぐ捨ててください　【園芸超人カーメン君】【ガーデニング】【初心者】"],["r8N7QJ14LIk","【沼る‼︎!】今流行りのアロイド系生産者ハウスでとんでもない植物を発見してしまった。　　　　　　　　　　【園芸超人カーメン君】【アーバンジャングル】【花ごころ】【アロイドの土】【PR】"],["EHR-DWwu5uM","【ホームセンターの苗】1,000円以内で作る極上な寄せ植えの作り方教えます　【園芸超人カーメン君】【ガーデニング】【初心者】"],["uzs305RltC4","【お値段以上過ぎ】買って絶対損しない秋冬の草花10選　【園芸超人カーメン君】【ガーデニング】【初心者】"]]],
+    ]],
+    ["古民家・DIY", [
+      ["custom-kamioka-diy","かみおか夫婦〜島移住DIYlife〜",[["8FXeBG3UBDk","【革命】レーザー加工機の常識は変わる。xTool X1が凄すぎた！"],["PJfTnvIykAs","#161 我が家に新しい家族が増えました"],["nGlZlmT-_so","#160【古民家DIY】ボロボロだった外壁を「鎧張り」にDIYしたら、家が見違えるほど変わりました【外壁DIY】"],["OcGgzNANRiQ","#159【古民家DIY】置くだけ簡単DIY！まるでリゾートのテラスに生まれ変わった！！【コンクリートデッキ】"],["EbZbPWijsYw","これ1台でDIYが変わる…最新3Dプリンター導入したら衝撃だった！！【DIY】"],["rP0mfY3a9ps","#158【古民家DIY】超難関！素人がブロック積みに挑戦！！リベンジなるか・・・【コンクリートデッキ】"]]],
+    ]],
+  ]],
+  ["動物・ペット", [
+    ["犬・猫", [
+      ["custom-kai-dog","甲斐犬一休と猫のしずくと僕のチャンネル",[["bhgdu9iVdb0","【感動】ママが長時間外出！子守りが長引いた時、甲斐犬が見せた行動が優しすぎる"],["ySexExvabxw","【非公開映像】一休とタックンの関わりにホッコリ"],["AKW1vah8pZU","【甲斐犬が賢い理由】赤ちゃんへのペロペロを我慢しすぎた結果、予想外すぎる行動に"],["v9UOFiXwmeg","雨が降る前は、別の猫になってしまう我が家の猫様"],["HQ0pBYwm7Ic","【重大発表】この動画は、絶対に見てください"],["2E_hJCd69kE","【最高の子守り犬】家の外から不穏な気配・・・その時、甲斐犬が・・・"]]],
+    ]],
+  ]],
+  ["釣り・アウトドア", [
+    ["釣り", [
+      ["custom-tsuriyoka","釣りよかでしょう。",[["CIgwJ09lNR4","釣りよか原点回帰で奇跡が起きた！！"],["QnNXhvEK2fg","こんな浅瀬の岩の隙間に長〜いあの生物が隠れていた！！"],["yVZP7bBZ-mo","タレントフィッシングカップ初の離島開催で最後まで諦めなかった男に大物が！！衝撃の結果発表！"],["qeAseja1B3o","芸能人が集まるタレントフィッシングカップが初めて離島で堤防釣り！？メンバー全員集合！あの芸人さんに惨事が・・・県知事対談も！？"],["zB8prKlQ_HQ","前日に捕まえたエビで大鯛狙ってたら突然...！！"],["eyzSMf6ZLbs","普段買えない魚が釣れまくる最高の釣りがあった！！"]]],
     ]],
   ]],
 ];
