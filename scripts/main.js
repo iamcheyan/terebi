@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=compact-header-1';
+import {groups} from './channels.js?v=full-height-sidebar-1';
 
 const videos = [];
 

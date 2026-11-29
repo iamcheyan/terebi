@@ -35,9 +35,19 @@ a:hover { color: var(--accent); }
 .watch-info h1 { margin: 0 0 .15rem; font-size: .9rem; font-weight: 650; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .watch-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; color: var(--quiet); font-size: .75rem; line-height: 1.35; }
 .watch-meta a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .18em; }
-.watch-page { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.layout { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem); grid-template-rows: minmax(0, 1fr); gap: clamp(.85rem, 2vw, 1.5rem); padding-block: .9rem; }
-.watch-page .shell { width: calc(100% - 3rem); }
+.watch-page {
+  height: 100vh; height: 100dvh;
+  display: grid;
+  grid-template-areas: 'header channels' 'player channels' 'footer channels';
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(.85rem, 2vw, 1.5rem);
+  padding-inline: 1.5rem;
+}
+.watch-page .masthead { grid-area: header; min-width: 0; }
+.watch-page .shell { width: 100%; }
+.watch-main { grid-area: player; display: flex; min-width: 0; min-height: 0; padding-block: .9rem; }
+.watch { flex: 1; }
 .watch, .channels { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .screen { width: 100%; flex: 1 1 0; min-height: 0; background: #151515; color: #fff; overflow: hidden; border-radius: .55rem; }
 .screen iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -45,9 +55,10 @@ a:hover { color: var(--accent); }
 .metadata, .play-status { color: var(--quiet); margin: 0; font-size: .8rem; }
 .play-status { flex: none; }
 .play-status:not(:empty) { margin-top: .35rem; }
-.watch-page.player-expanded .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.watch-page.player-expanded { grid-template-areas: 'header' 'player' 'footer'; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .watch-page.player-expanded .channels { display: none; }
 .player-expanded .screen { flex: 1 1 0; height: auto; }
+.channels { grid-area: channels; padding-block: .9rem; }
 .channel-header { flex: none; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 .channels h2 { margin: 0 0 .4rem; font-size: 1.1rem; line-height: 1.4; }
 .channel-header select { width: 100%; min-height: 36px; padding: .3rem .45rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); color: var(--ink); font: inherit; font-size: .8rem; }
@@ -88,7 +99,7 @@ a:hover { color: var(--accent); }
 .settings-actions button:not(:disabled):hover { background: var(--panel); }
 .settings-actions button:disabled { color: var(--quiet); opacity: .65; cursor: default; }
 .footer { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--quiet); display: flex; gap: .5rem 1rem; justify-content: space-between; flex-wrap: wrap; font-size: .8rem; }
-.watch-page .footer { padding-block: .35rem .45rem; }
+.watch-page .footer { grid-area: footer; padding-block: .35rem .45rem; }
 .policy { max-width: 48rem; padding-block: 3rem; }
 .policy h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 3.25rem); }
 .policy section { margin-top: 1.75rem; }
@@ -97,20 +108,20 @@ a:hover { color: var(--accent); }
 .policy a { text-underline-offset: .2em; }
 .eyebrow { color: var(--accent); font: 700 .73rem/1.4 ui-monospace, monospace; letter-spacing: .12em; }
 @media (max-width: 48rem) {
-  .shell, .watch-page .shell { width: calc(100% - 1.5rem); }
+  .shell { width: calc(100% - 1.5rem); }
+  .watch-page { grid-template-areas: 'header' 'player' 'channels' 'footer'; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding-inline: .75rem; }
   .watch-page .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; row-gap: 0; }
   .watch-page .brand { justify-self: start; min-height: 44px; }
   .settings-button { grid-column: 2; grid-row: 1; }
   .watch-info { grid-column: 1 / -1; grid-row: 2; padding: 0 0 .45rem; border: 0; }
   .watch-info h1 { font-size: .82rem; }
-  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .7rem; padding-block: .65rem; }
+  .watch-main { padding-block: .65rem; }
   .screen { flex: none; height: min(56vw, 33dvh); }
-  .channels { border-top: 1px solid var(--line); padding-top: .5rem; }
+  .channels { border-top: 1px solid var(--line); padding-block: .5rem; }
 }
 /* At very short viewports, allow document scrolling instead of clipping controls. */
 @media (max-height: 440px) and (min-width: 48.001rem), (max-height: 535px) and (max-width: 48rem) {
-  .watch-page { height: auto; min-height: 100dvh; }
-  .layout { grid-template-rows: auto; }
+  .watch-page, .watch-page.player-expanded { height: auto; min-height: 100dvh; grid-template-rows: auto; }
   .screen, .player-expanded .screen { flex: none; height: max(200px, 42dvh); }
   .channel-list { max-height: 45dvh; }
 }

@@ -7,8 +7,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Terebi — 日本の放送局の動画を観る</title>
   <link rel="icon" type="image/svg+xml" href="static/terebi.svg">
-  <link rel="stylesheet" href="styles/main.css?v=compact-header-1">
-  <script src="scripts/main.js?v=compact-header-1" type="module"></script>
+  <link rel="stylesheet" href="styles/main.css?v=full-height-sidebar-1">
+  <script src="scripts/main.js?v=full-height-sidebar-1" type="module"></script>
 </head>
 <body class="watch-page">
   <a class="skip" href="#main">メインコンテンツへ</a>
@@ -28,23 +28,23 @@
       </button>
     </div>
   </header>
-  <main class="shell layout" id="main">
+  <main class="watch-main" id="main">
     <section class="watch" aria-label="動画プレーヤー">
       <div class="screen" id="screen">
         <noscript><p>視聴には JavaScript が必要です。<a href="https://www.youtube.com/">YouTube を開く</a></p></noscript>
       </div>
       <p class="play-status" id="play-status" role="status"></p>
     </section>
-    <nav class="channels" id="channels" aria-labelledby="channel-title">
-      <div class="channel-header">
-        <h2 id="channel-title">チャンネルリスト</h2>
-        <select id="channel-filter" aria-label="系列・地域で絞り込む">
-          <option value="">すべての系列・地域</option>
-        </select>
-      </div>
-      <div id="channel-list" class="channel-list" tabindex="0" role="region" aria-label="系列・地域別チャンネル"></div>
-    </nav>
   </main>
+  <nav class="channels" id="channels" aria-labelledby="channel-title">
+    <div class="channel-header">
+      <h2 id="channel-title">チャンネルリスト</h2>
+      <select id="channel-filter" aria-label="系列・地域で絞り込む">
+        <option value="">すべての系列・地域</option>
+      </select>
+    </div>
+    <div id="channel-list" class="channel-list" tabindex="0" role="region" aria-label="系列・地域別チャンネル"></div>
+  </nav>
   <footer class="shell footer"><a href="about.html">このサイトについて</a><span>非公式 YouTube ガイド · 動画の権利は各権利者に帰属します。</span></footer>
   <dialog class="settings playlist" id="playlist" aria-labelledby="playlist-title">
     <div class="settings-head">
