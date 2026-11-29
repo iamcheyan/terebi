@@ -1,5 +1,5 @@
-import {groups} from './channels.js?v=custom-channels-2';
-import {groups as customGroups} from './custom-channels.js?v=custom-channels-2';
+import {groups} from './channels.js?v=embed-audit-1';
+import {groups as customGroups} from './custom-channels.js?v=embed-audit-1';
 
 const videos = [];
 
