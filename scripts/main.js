@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=remove-arrow-1';
+import {groups} from './channels.js?v=keyboard-1';
 
 const videos = [];
 
@@ -169,17 +169,20 @@ addSettingsAction(openPlaylist, () => {
   playlist.showModal();
 });
 addSettingsAction(expandPlayer, () => setExpanded(expandPlayer.getAttribute('aria-pressed') === 'false'));
+function togglePlayback() {
+  if (!player || typeof player.getPlayerState !== 'function') return;
+  const state = player.getPlayerState();
+  if (state === 1 || state === 3) player.pauseVideo();
+  else player.playVideo();
+}
+
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || settings.open || playlist.open || filterPanel.open) return;
-  if (event.key === 'Escape' && expandPlayer.getAttribute('aria-pressed') === 'true') {
-    setExpanded(false);
-    return;
-  }
-  if (event.target.closest('input, select, textarea, [contenteditable]')) return;
-  if (event.key === 'j') navigateChannels(1);
-  else if (event.key === 'k') navigateChannels(-1);
-  else if (event.key === 'r') navigateChannels('random');
-  else if (event.key === 'n') playAnotherVideo();
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (event.key !== ' ' && event.code !== 'Space') return;
+  if (settings.open || playlist.open || filterPanel.open) return;
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  event.preventDefault();
+  togglePlayback();
 });
 function bindSwitch(button, onChange = () => {}) {
   button.addEventListener('click', () => {
