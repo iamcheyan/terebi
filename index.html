@@ -7,10 +7,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Terebi — 日本の放送局の動画を観る</title>
   <link rel="icon" type="image/svg+xml" href="static/terebi.svg">
-  <link rel="stylesheet" href="styles/main.css?v=channels-1">
-  <script src="scripts/main.js?v=channels-1" type="module"></script>
+  <link rel="stylesheet" href="styles/main.css?v=sidebar-1">
+  <script src="scripts/main.js?v=sidebar-1" type="module"></script>
 </head>
-<body>
+<body class="watch-page">
   <a class="skip" href="#main">メインコンテンツへ</a>
   <header class="masthead">
     <div class="shell bar">
@@ -39,8 +39,13 @@
       <p class="play-status" id="play-status" role="status"></p>
     </section>
     <nav class="channels" id="channels" aria-labelledby="channel-title">
-      <h2 id="channel-title">チャンネル</h2>
-      <div id="channel-list" class="channel-list"></div>
+      <div class="channel-header">
+        <h2 id="channel-title">チャンネルリスト</h2>
+        <select id="channel-filter" aria-label="系列・地域で絞り込む">
+          <option value="">すべての系列・地域</option>
+        </select>
+      </div>
+      <div id="channel-list" class="channel-list" tabindex="0" role="region" aria-label="系列・地域別チャンネル"></div>
     </nav>
   </main>
   <footer class="shell footer"><a href="about.html">このサイトについて</a><span>動画の権利は各権利者に帰属します。</span></footer>

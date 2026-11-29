@@ -1,19 +1,6 @@
-const labels = {news: 'ニュース', shows: '番組・予告', local: '地域・特集'};
-// Channel names identify the original uploaders. Titles are short editorial summaries.
-const videos = [
-  ['L8lRNPNhdYc', '氷に残る地球の過去を探る', 'HBC北海道放送', 'local', '北海道', 'ice'],
-  ['P5b4QOb3-TY', 'ご当地カレーと秋の皇居、週末の風景', 'FNNプライムオンライン', 'news', '全国', 'red'],
-  ['0uZbPkQBf30', '「新美の巨人たち」予告', 'テレ東公式 TV TOKYO', 'shows', '全国', 'sand'],
-  ['_MOE1sxGptQ', '信州のものづくりを訪ねて', 'SBC信越放送', 'local', '長野', 'moss'],
-  ['n0XmwXYmyNY', '札幌の交通を変える環状道路計画', 'HTB Hokkaido News', 'news', '北海道', 'ice'],
-  ['Y5yYGCO9xmE', '「私の幸福時間」福島県・鶏の卵', 'テレビ朝日公式チャンネル', 'shows', '福島', 'sand'],
-  ['w3YPewMBtJA', '藍染めを支える「すくも」づくり', 'ABCテレビニュース', 'local', '徳島', 'ink'],
-  ['mCZNcGWvILM', '魚沼の冬野菜「雪あまキャベツ」', 'TeNY新潟一番ニュース', 'news', '新潟', 'moss'],
-  ['XU_w-0jG-NA', '「ハマナビ」ハマのプロフェッショナル', 'tvkテレビ神奈川', 'shows', '神奈川', 'ink'],
-  ['bCA5BOBZuXs', '福岡の地下鉄で一日駅長に', 'FBS福岡放送ニュース', 'news', '福岡', 'red'],
-  ['pnq-RntkXQ8', '「相葉◎×部」いきなりごちそう部の予告', 'フジテレビ公式', 'shows', '全国', 'moss'],
-  ['faAMrFxNA_U', '家族で日本を巡る「旅育」', 'ABCテレビニュース', 'local', '近畿', 'sand'],
-];
+import {groups} from './channels.js?v=sidebar-1';
+
+const videos = [];
 
 const screen = document.getElementById('screen');
 const title = document.getElementById('playing-title');
@@ -56,10 +43,10 @@ function loadPlayerAPI() {
   return playerAPI;
 }
 
-async function playAt(index, {autoplay = true, reveal = false} = {}) {
+async function playAt(index, {autoplay = true} = {}) {
   if (index < 0 || index >= videos.length) return;
   position = index;
-  const [id, name, channel, genre, region] = videos[index];
+  const {id, name, channel, key, region} = videos[index];
   const version = ++loadVersion;
   player?.destroy();
   player = undefined;
@@ -73,18 +60,18 @@ async function playAt(index, {autoplay = true, reveal = false} = {}) {
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   screen.replaceChildren(frame);
   title.textContent = name;
-  document.getElementById('playing-channel').textContent = `${channel} · ${region} · ${labels[genre]}`;
+  title.title = name;
+  document.getElementById('playing-channel').textContent = `${channel} · ${region}`;
   document.getElementById('original').href = watchURL(id);
   status.textContent = '';
   previous.disabled = index === 0;
   next.disabled = index === videos.length - 1;
-  for (const [channelName, button] of channelButtons) {
-    if (channelName === channel) button.setAttribute('aria-current', 'true');
+  for (const [channelKey, button] of channelButtons) {
+    if (channelKey === key) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
-    const {element, initialTitle} = channelNotes.get(channelName);
-    element.textContent = channelName === channel ? name : initialTitle;
+    const {element: note, initialTitle} = channelNotes.get(channelKey);
+    note.textContent = channelKey === key ? name : initialTitle;
   }
-  if (reveal) screen.scrollIntoView({block: 'nearest'});
   try {
     const yt = await loadPlayerAPI();
     if (version !== loadVersion) return;
@@ -121,21 +108,58 @@ function element(tag, className, text) {
 }
 
 const channelList = document.getElementById('channel-list');
-for (const [index, [, name, channel, , region, theme]] of videos.entries()) {
-  if (channelButtons.has(channel)) continue;
+const filter = document.getElementById('channel-filter');
+const sections = [];
+
+function channelRow([key, channel, uploads], region) {
+  const index = videos.length;
+  const [, name] = uploads[0];
+  for (const [id, name] of uploads) videos.push({id, name, channel, key, region});
+
   const button = element('button', 'channel-button');
   button.type = 'button';
-  button.addEventListener('click', () => void playAt(index, {reveal: true}));
-  const marker = element('span', `channel-marker ${theme}`, region);
-  marker.setAttribute('aria-hidden', 'true');
+  button.addEventListener('click', () => void playAt(index));
+  const logo = element('img', 'channel-logo');
+  logo.alt = '';
+  logo.src = `static/channels/${key}.jpg`;
+  logo.width = logo.height = 40;
+  logo.loading = 'lazy';
+  logo.decoding = 'async';
   const text = element('span', 'channel-text');
   const note = element('span', 'channel-note', name);
   text.append(element('span', 'channel-name', channel), note);
   const glyph = element('span', 'channel-play', '▶');
   glyph.setAttribute('aria-hidden', 'true');
-  button.append(marker, text, glyph);
-  channelButtons.set(channel, button);
-  channelNotes.set(channel, {element: note, initialTitle: name});
-  channelList.append(button);
+  button.append(logo, text, glyph);
+  channelButtons.set(key, button);
+  channelNotes.set(key, {element: note, initialTitle: name});
+  return button;
 }
+
+for (const [group, regions] of groups) {
+  const section = element('section', 'channel-section');
+  section.append(element('h3', 'channel-group-title', group));
+  const options = document.createElement('optgroup');
+  options.label = group;
+  const subsections = [];
+  for (const [region, rows] of regions) {
+    options.append(new Option(region, region));
+    const subsection = element('div', 'channel-subgroup');
+    subsection.append(element('h4', 'channel-region-title', region), ...rows.map(row => channelRow(row, region)));
+    subsections.push({region, subsection});
+    section.append(subsection);
+  }
+  filter.append(options);
+  channelList.append(section);
+  sections.push({section, subsections});
+}
+
+filter.addEventListener('change', () => {
+  for (const {section, subsections} of sections) {
+    for (const {region, subsection} of subsections) subsection.hidden = Boolean(filter.value && region !== filter.value);
+    section.hidden = subsections.every(({subsection}) => subsection.hidden);
+  }
+  channelList.scrollTop = 0;
+});
+
 void playAt(0, {autoplay: false});
