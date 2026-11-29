@@ -15,6 +15,8 @@
   --scrim: rgb(16 10 12 / .52);
   font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
 }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--base); color: var(--ink); }
@@ -120,6 +122,10 @@ a:hover { color: var(--accent); }
 .switch-track { display: flex; align-items: center; flex: none; width: 2.3rem; height: 1.25rem; padding: .14rem; border: 1px solid var(--control-line); border-radius: 1rem; color: var(--quiet); background: var(--panel); }
 .switch-track::before { content: ''; flex: none; width: .85rem; height: .85rem; border-radius: 50%; background: currentColor; }
 .option[aria-checked='true'] .switch-track { justify-content: flex-end; border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
+.theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--panel); }
+.theme-options .ui-button { min-height: 44px; padding: .25rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; text-align: center; font-size: .85rem; }
+.theme-options .ui-button:hover { background: var(--surface); }
+.theme-options .ui-button[aria-pressed='true'] { border-color: var(--accent); background: var(--selected); font-weight: 700; }
 .settings-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .45rem; }
 .settings-actions .ui-button { min-height: 44px; padding: .35rem .55rem; border: 0; border-radius: var(--control-radius); background: transparent; text-align: start; font-size: .85rem; }
 .settings-actions .ui-button:not(:disabled):hover { background: var(--panel); }

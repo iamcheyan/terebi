@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=console-theme-1';
+import {groups} from './channels.js?v=appearance-1';
 
 const videos = [];
 
