@@ -42,6 +42,8 @@ a:hover { color: var(--accent); }
 .watch-info { margin-top: .85rem; overflow-wrap: anywhere; }
 .watch-info h1 { margin: 0 0 .25rem; font-size: clamp(1rem, 2vw, 1.45rem); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .metadata, .play-status { color: var(--quiet); margin: 0; font-size: .86rem; }
+.source-url { margin-top: .2rem; }
+.source-url a { color: var(--accent); text-underline-offset: .18em; }
 .play-status:not(:empty) { margin-top: .65rem; }
 .watch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
 .watch-actions button:disabled { color: var(--quiet); opacity: .7; cursor: default; }

@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=sidebar-1';
+import {groups} from './channels.js?v=video-url-1';
 
 const videos = [];
 
@@ -8,6 +8,8 @@ const status = document.getElementById('play-status');
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');
 const info = document.getElementById('playing-info');
+const videoSource = document.getElementById('video-source');
+const videoURL = document.getElementById('video-url');
 const autoNext = document.getElementById('auto-next');
 const settings = document.getElementById('settings');
 const channelButtons = new Map();
@@ -62,7 +64,10 @@ async function playAt(index, {autoplay = true} = {}) {
   title.textContent = name;
   title.title = name;
   document.getElementById('playing-channel').textContent = `${channel} · ${region}`;
-  document.getElementById('original').href = watchURL(id);
+  const url = watchURL(id);
+  videoURL.href = videoURL.textContent = url;
+  videoSource.hidden = false;
+  document.getElementById('original').href = url;
   status.textContent = '';
   previous.disabled = index === 0;
   next.disabled = index === videos.length - 1;
