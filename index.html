@@ -7,8 +7,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Terebi — 日本の放送局の動画を観る</title>
   <link rel="icon" type="image/svg+xml" href="static/terebi.svg">
-  <link rel="stylesheet" href="styles/main.css?v=full-height-sidebar-1">
-  <script src="scripts/main.js?v=full-height-sidebar-1" type="module"></script>
+  <link rel="stylesheet" href="styles/main.css?v=console-theme-1">
+  <script src="scripts/main.js?v=console-theme-1" type="module"></script>
 </head>
 <body class="watch-page">
   <a class="skip" href="#main">メインコンテンツへ</a>
@@ -22,7 +22,7 @@
           <a id="video-url" rel="external noreferrer"></a>
         </div>
       </div>
-      <button class="settings-button" id="open-settings" type="button" aria-haspopup="dialog">
+      <button class="ui-button settings-button" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
         <span>設定</span>
       </button>
@@ -39,34 +39,49 @@
   <nav class="channels" id="channels" aria-labelledby="channel-title">
     <div class="channel-header">
       <h2 id="channel-title">チャンネルリスト</h2>
-      <select id="channel-filter" aria-label="系列・地域で絞り込む">
-        <option value="">すべての系列・地域</option>
-      </select>
+      <button type="button" id="channel-filter" class="ui-button filter-trigger" aria-haspopup="dialog" aria-controls="filter-panel" aria-expanded="false" aria-labelledby="filter-title filter-value">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5 10h10M8 15h4"/></svg>
+        <span id="filter-value">すべての系列・地域</span>
+        <svg class="filter-caret" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </button>
     </div>
     <div id="channel-list" class="channel-list" tabindex="0" role="region" aria-label="系列・地域別チャンネル"></div>
   </nav>
   <footer class="shell footer"><a href="about.html">このサイトについて</a><span>非公式 YouTube ガイド · 動画の権利は各権利者に帰属します。</span></footer>
-  <dialog class="settings playlist" id="playlist" aria-labelledby="playlist-title">
-    <div class="settings-head">
-      <h2 id="playlist-title">番組リスト</h2>
-      <form method="dialog"><button type="submit" aria-label="番組リストを閉じる" autofocus>×</button></form>
+  <dialog class="ui-panel filter-panel" id="filter-panel" aria-labelledby="filter-title">
+    <div class="panel-head">
+      <h2 id="filter-title">系列・地域</h2>
+      <button type="button" class="ui-button panel-close" data-close aria-label="絞り込みを閉じる"></button>
     </div>
-    <p class="metadata" id="playlist-channel"></p>
-    <ol id="playlist-list"></ol>
+    <div class="panel-body" id="filter-options"></div>
   </dialog>
-  <dialog class="settings" id="settings" aria-labelledby="settings-title">
-    <div class="settings-head">
-      <h2 id="settings-title">設定</h2>
-      <form method="dialog"><button type="submit" id="close-settings" aria-label="設定を閉じる" autofocus>×</button></form>
+  <dialog class="ui-panel playlist" id="playlist" aria-labelledby="playlist-title">
+    <div class="panel-head">
+      <h2 id="playlist-title">番組リスト</h2>
+      <button type="button" class="ui-button panel-close" data-close aria-label="番組リストを閉じる" autofocus></button>
     </div>
-    <label class="option"><input type="checkbox" id="show-info" checked><span>動画情報を表示</span></label>
-    <label class="option"><input type="checkbox" id="auto-next" checked><span>次の動画を自動再生</span></label>
-    <div class="settings-actions" role="group" aria-label="再生操作">
-      <button type="button" id="previous" disabled>前の動画</button>
-      <button type="button" id="next" disabled>次の動画</button>
-      <button type="button" id="random-video" disabled>別の動画</button>
-      <button type="button" id="open-playlist" aria-haspopup="dialog" disabled>番組リスト</button>
-      <button type="button" id="expand-player" aria-controls="channels" aria-pressed="false">画面を拡大</button>
+    <div class="panel-body">
+      <p class="metadata" id="playlist-channel"></p>
+      <ol id="playlist-list"></ol>
+    </div>
+  </dialog>
+  <dialog class="ui-panel settings" id="settings" aria-labelledby="settings-title">
+    <div class="panel-head">
+      <h2 id="settings-title">設定</h2>
+      <button type="button" class="ui-button panel-close" id="close-settings" data-close aria-label="設定を閉じる" autofocus></button>
+    </div>
+    <div class="panel-body">
+      <h3 class="ui-label">表示・再生</h3>
+      <button class="ui-button option" role="switch" type="button" aria-checked="true" id="show-info"><span>動画情報を表示</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="ui-button option" role="switch" type="button" aria-checked="true" id="auto-next"><span>次の動画を自動再生</span><span class="switch-track" aria-hidden="true"></span></button>
+      <h3 class="ui-label">再生操作</h3>
+      <div class="settings-actions">
+        <button class="ui-button" type="button" id="previous" disabled>前の動画</button>
+        <button class="ui-button" type="button" id="next" disabled>次の動画</button>
+        <button class="ui-button" type="button" id="random-video" disabled>別の動画</button>
+        <button class="ui-button" type="button" id="open-playlist" aria-haspopup="dialog" aria-controls="playlist" disabled>番組リスト</button>
+        <button class="ui-button" type="button" id="expand-player" aria-controls="channels" aria-pressed="false">画面を拡大</button>
+      </div>
     </div>
   </dialog>
 </body>

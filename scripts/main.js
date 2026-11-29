@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=full-height-sidebar-1';
+import {groups} from './channels.js?v=console-theme-1';
 
 const videos = [];
 
@@ -11,6 +11,8 @@ const info = document.getElementById('playing-info');
 const videoURL = document.getElementById('video-url');
 const autoNext = document.getElementById('auto-next');
 const settings = document.getElementById('settings');
+const filterPanel = document.getElementById('filter-panel');
+const settingsTrigger = document.getElementById('open-settings');
 const playlist = document.getElementById('playlist');
 const playlistList = document.getElementById('playlist-list');
 const randomVideo = document.getElementById('random-video');
@@ -88,7 +90,7 @@ async function playAt(index, {autoplay = true} = {}) {
     if (version !== loadVersion) return;
     player = new yt.Player(frame, {events: {
       onStateChange: (event) => {
-        if (version !== loadVersion || !autoNext.checked || event.data !== yt.PlayerState.ENDED) return;
+        if (version !== loadVersion || autoNext.getAttribute('aria-checked') !== 'true' || event.data !== yt.PlayerState.ENDED) return;
         if (!playAnotherVideo()) {
           if (position + 1 < videos.length) void playAt(position + 1);
           else status.textContent = 'リストの最後です。';
@@ -118,7 +120,7 @@ function renderPlaylist() {
   document.getElementById('playlist-channel').textContent = channel;
   playlistList.replaceChildren(...channelVideos.get(key).map(index => {
     const item = document.createElement('li');
-    const button = element('button', 'playlist-video', videos[index].name);
+    const button = element('button', 'ui-button playlist-video', videos[index].name);
     button.type = 'button';
     if (index === position) button.setAttribute('aria-current', 'true');
     button.addEventListener('click', () => {
@@ -168,7 +170,7 @@ addSettingsAction(openPlaylist, () => {
 });
 addSettingsAction(expandPlayer, () => setExpanded(expandPlayer.getAttribute('aria-pressed') === 'false'));
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || settings.open || playlist.open) return;
+  if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || settings.open || playlist.open || filterPanel.open) return;
   if (event.key === 'Escape' && expandPlayer.getAttribute('aria-pressed') === 'true') {
     setExpanded(false);
     return;
@@ -179,10 +181,31 @@ document.addEventListener('keydown', event => {
   else if (event.key === 'r') navigateChannels('random');
   else if (event.key === 'n') playAnotherVideo();
 });
-document.getElementById('open-settings').addEventListener('click', () => settings.showModal());
-document.getElementById('show-info').addEventListener('change', (event) => {
-  info.hidden = !event.currentTarget.checked;
-});
+function bindSwitch(button, onChange = () => {}) {
+  button.addEventListener('click', () => {
+    const checked = button.getAttribute('aria-checked') !== 'true';
+    button.setAttribute('aria-checked', String(checked));
+    onChange(checked);
+  });
+}
+settingsTrigger.addEventListener('click', () => settings.showModal());
+bindSwitch(document.getElementById('show-info'), checked => { info.hidden = !checked; });
+bindSwitch(autoNext);
+
+for (const panel of [settings, playlist, filterPanel]) {
+  panel.querySelector('[data-close]').addEventListener('click', () => panel.close());
+  const outside = event => {
+    const {left, right, top, bottom} = panel.getBoundingClientRect();
+    return event.target === panel && (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom);
+  };
+  let pressedBackdrop = false;
+  panel.addEventListener('pointerdown', event => { pressedBackdrop = outside(event); });
+  panel.addEventListener('click', event => {
+    if (pressedBackdrop && outside(event)) panel.close();
+    pressedBackdrop = false;
+  });
+  panel.addEventListener('close', () => { pressedBackdrop = false; });
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -193,7 +216,10 @@ function element(tag, className, text) {
 
 const channelList = document.getElementById('channel-list');
 const filter = document.getElementById('channel-filter');
+const filterOptions = document.getElementById('filter-options');
+const filterChoices = new Map();
 const sections = [];
+let selectedRegion = '';
 
 function channelRow([key, channel, uploads], region) {
   const index = videos.length;
@@ -203,7 +229,7 @@ function channelRow([key, channel, uploads], region) {
     return index + offset;
   }));
 
-  const button = element('button', 'channel-button');
+  const button = element('button', 'ui-button channel-button');
   button.type = 'button';
   button.addEventListener('click', () => {
     if (videos[position].key !== key || !playAnotherVideo()) void playAt(index);
@@ -225,30 +251,62 @@ function channelRow([key, channel, uploads], region) {
   return button;
 }
 
+function makeFilterChoice(region, label = region) {
+  const choice = element('button', 'ui-button filter-choice', label);
+  choice.type = 'button';
+  choice.setAttribute('aria-pressed', String(region === selectedRegion));
+  choice.addEventListener('click', () => {
+    selectedRegion = region;
+    document.getElementById('filter-value').textContent = label;
+    for (const [value, button] of filterChoices) button.setAttribute('aria-pressed', String(value === region));
+    for (const {section, subsections} of sections) {
+      for (const entry of subsections) entry.subsection.hidden = Boolean(region && entry.region !== region);
+      section.hidden = subsections.every(({subsection}) => subsection.hidden);
+    }
+    channelList.scrollTop = 0;
+    filterPanel.close();
+  });
+  filterChoices.set(region, choice);
+  return choice;
+}
+
+filterOptions.append(makeFilterChoice('', 'すべての系列・地域'));
 for (const [group, regions] of groups) {
   const section = element('section', 'channel-section');
   section.append(element('h3', 'channel-group-title', group));
-  const options = document.createElement('optgroup');
-  options.label = group;
+  const options = element('div', 'filter-group');
+  options.append(element('h3', 'ui-label', group));
   const subsections = [];
   for (const [region, rows] of regions) {
-    options.append(new Option(region, region));
+    options.append(makeFilterChoice(region));
     const subsection = element('div', 'channel-subgroup');
     subsection.append(element('h4', 'channel-region-title', region), ...rows.map(row => channelRow(row, region)));
     subsections.push({region, subsection});
     section.append(subsection);
   }
-  filter.append(options);
+  filterOptions.append(options);
   channelList.append(section);
   sections.push({section, subsections});
 }
 
-filter.addEventListener('change', () => {
-  for (const {section, subsections} of sections) {
-    for (const {region, subsection} of subsections) subsection.hidden = Boolean(filter.value && region !== filter.value);
-    section.hidden = subsections.every(({subsection}) => subsection.hidden);
-  }
-  channelList.scrollTop = 0;
+function placeFilter() {
+  const rect = filter.getBoundingClientRect();
+  const below = window.innerHeight - rect.bottom - 14;
+  const above = rect.top - 14;
+  const flip = below < 320 && above > below;
+  filterPanel.style.setProperty('--filter-left', `${rect.left}px`);
+  filterPanel.style.setProperty('--filter-width', `${rect.width}px`);
+  filterPanel.style.setProperty('--filter-top', flip ? 'auto' : `${rect.bottom + 6}px`);
+  filterPanel.style.setProperty('--filter-bottom', flip ? `${window.innerHeight - rect.top + 6}px` : 'auto');
+  filterPanel.style.setProperty('--filter-space', `${Math.max(0, flip ? above : below)}px`);
+}
+filter.addEventListener('click', () => {
+  placeFilter();
+  filterPanel.showModal();
+  filter.setAttribute('aria-expanded', 'true');
+  filterChoices.get(selectedRegion).focus();
 });
+filterPanel.addEventListener('close', () => filter.setAttribute('aria-expanded', 'false'));
+window.addEventListener('resize', () => { if (filterPanel.open) placeFilter(); });
 
 void playAt(0, {autoplay: false});
