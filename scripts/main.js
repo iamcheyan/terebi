@@ -1,5 +1,5 @@
-import {groups} from './channels.js?v=embed-audit-1';
-import {groups as customGroups} from './custom-channels.js?v=embed-audit-1';
+import {groups} from './channels.js?v=playback-resume-1';
+import {groups as customGroups} from './custom-channels.js?v=playback-resume-1';
 
 const videos = [];
 
@@ -26,6 +26,10 @@ let position = 0;
 let player;
 let playerAPI;
 let loadVersion = 0;
+let playbackTimer;
+let resumeTime = 0;
+let wasPlaying = false;
+const PLAYBACK_KEY = 'terebi-current-playback';
 const HISTORY_KEY = 'terebi-play-history';
 const RECENT_LIMIT = 20;
 const recentVideoIds = [];
@@ -80,6 +84,35 @@ function pickUnwatchedVideo(pool, {avoidCurrent = false} = {}) {
   return chosen;
 }
 
+function readSavedPlayback() {
+  try {
+    const value = JSON.parse(localStorage.getItem(PLAYBACK_KEY) || 'null');
+    if (value && typeof value.videoId === 'string' && Number.isFinite(value.currentTime) && value.currentTime >= 0) return value;
+  } catch {
+    // Ignore an unavailable or malformed local playback position.
+  }
+  return null;
+}
+
+function savePlaybackState() {
+  const video = videos[position];
+  if (!video) return;
+  try {
+    if (player && typeof player.getCurrentTime === 'function') {
+      const time = player.getCurrentTime();
+      if (Number.isFinite(time) && time >= 0) resumeTime = time;
+    }
+    localStorage.setItem(PLAYBACK_KEY, JSON.stringify({videoId: video.id, currentTime: resumeTime, wasPlaying}));
+  } catch {
+    // Continue playback when local storage is unavailable.
+  }
+}
+
+window.addEventListener('pagehide', savePlaybackState);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') savePlaybackState();
+});
+
 const watchURL = (id) => `https://www.youtube.com/watch?v=${id}`;
 
 function loadPlayerAPI() {
@@ -106,14 +139,21 @@ function loadPlayerAPI() {
   return playerAPI;
 }
 
-async function playAt(index, {autoplay = true} = {}) {
+async function playAt(index, {autoplay = true, startSeconds = 0} = {}) {
   if (index < 0 || index >= videos.length) return;
-  position = index;
-  const {id, name, channel, key, region} = videos[index];
+  if (player) savePlaybackState();
+  clearInterval(playbackTimer);
+  playbackTimer = undefined;
   const version = ++loadVersion;
   player?.destroy();
   player = undefined;
+  position = index;
+  resumeTime = Math.max(0, Number(startSeconds) || 0);
+  wasPlaying = autoplay;
+  const {id, name, channel, key, region} = videos[index];
+  savePlaybackState();
   const params = new URLSearchParams({autoplay: autoplay ? '1' : '0', playsinline: '1', enablejsapi: '1', origin: location.origin, rel: '0'});
+  if (resumeTime > 0) params.set('start', String(Math.floor(resumeTime)));
   const frame = document.createElement('iframe');
   frame.id = `youtube-player-${version}`;
   frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
@@ -143,21 +183,49 @@ async function playAt(index, {autoplay = true} = {}) {
     const yt = await loadPlayerAPI();
     if (version !== loadVersion) return;
     player = new yt.Player(frame, {events: {
+      onReady: (event) => {
+        if (version !== loadVersion) return;
+        if (resumeTime > 0) event.target.seekTo(resumeTime, true);
+        if (autoplay) event.target.playVideo();
+        playbackTimer = window.setInterval(savePlaybackState, 1000);
+      },
       onStateChange: (event) => {
         if (version !== loadVersion) return;
-        if (event.data === yt.PlayerState.PLAYING) rememberVideo(id);
-        if (autoNext.getAttribute('aria-checked') !== 'true' || event.data !== yt.PlayerState.ENDED) return;
-        if (!playAnotherVideo()) status.textContent = '再生できる動画がありません。';
+        if (event.data === yt.PlayerState.PLAYING) {
+          wasPlaying = true;
+          rememberVideo(id);
+          savePlaybackState();
+          return;
+        }
+        if (event.data === yt.PlayerState.PAUSED) {
+          wasPlaying = false;
+          savePlaybackState();
+          return;
+        }
+        if (event.data === yt.PlayerState.ENDED) {
+          wasPlaying = false;
+          resumeTime = 0;
+          savePlaybackState();
+          if (autoNext.getAttribute('aria-checked') === 'true' && !playAnotherVideo()) status.textContent = '再生できる動画がありません。';
+        }
       },
       onError: () => {
         if (version === loadVersion) status.textContent = '埋め込みで再生できない場合は、YouTube で開いてください。';
       },
       onAutoplayBlocked: () => {
-        if (version === loadVersion) status.textContent = 'プレーヤーの再生ボタンを押してください。';
+        if (version === loadVersion) {
+          wasPlaying = false;
+          savePlaybackState();
+          status.textContent = '前回の再生位置で停止しています。再生ボタンを押してください。';
+        }
       },
     }});
   } catch {
-    if (version === loadVersion) status.textContent = '自動送りを利用できません。「次の動画」または YouTube をお試しください。';
+    if (version === loadVersion) {
+      wasPlaying = false;
+      savePlaybackState();
+      status.textContent = '自動送りを利用できません。「次の動画」または YouTube をお試しください。';
+    }
   }
 }
 
@@ -367,4 +435,9 @@ filter.addEventListener('click', () => {
 filterPanel.addEventListener('close', () => filter.setAttribute('aria-expanded', 'false'));
 window.addEventListener('resize', () => { if (filterPanel.open) placeFilter(); });
 
-void playAt(0, {autoplay: false});
+const savedPlayback = readSavedPlayback();
+const resumeIndex = savedPlayback ? videos.findIndex(video => video.id === savedPlayback.videoId) : -1;
+void playAt(resumeIndex >= 0 ? resumeIndex : 0, {
+  autoplay: resumeIndex >= 0 && savedPlayback.wasPlaying === true,
+  startSeconds: resumeIndex >= 0 ? savedPlayback.currentTime : 0,
+});
