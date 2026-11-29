@@ -82,7 +82,7 @@ a:hover { color: var(--accent); }
 .channel-group-title { margin: .68rem 0 .35rem; font-size: .94rem; }
 .channel-region-title { margin: .6rem 0 .15rem; color: var(--quiet); font-size: .76rem; font-weight: 600; }
 .channel-button {
-  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) .7rem; align-items: center; gap: .55rem;
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: .55rem;
   width: 100%; min-height: 50px; padding: .28rem .35rem; text-align: start;
   border: 1px solid transparent; border-radius: var(--control-radius); background: transparent;
 }
@@ -93,8 +93,6 @@ a:hover { color: var(--accent); }
 .channel-name, .channel-note { display: block; overflow-wrap: anywhere; }
 .channel-name { font-size: .88rem; font-weight: 740; line-height: 1.35; }
 .channel-note { margin-top: .15rem; color: var(--quiet); font-size: .75rem; line-height: 1.35; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.channel-play { color: var(--quiet); font-size: .7rem; }
-.channel-button[aria-current="true"] .channel-play { color: var(--accent); }
 .ui-panel { position: fixed; width: min(26rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: .8rem; box-shadow: 0 1rem 3rem rgb(20 10 12 / .22); overflow: hidden; }
 .ui-panel[open] { display: flex; flex-direction: column; }
 .ui-panel::backdrop { background: var(--scrim); }

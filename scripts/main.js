@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=appearance-1';
+import {groups} from './channels.js?v=remove-arrow-1';
 
 const videos = [];
 
@@ -243,9 +243,7 @@ function channelRow([key, channel, uploads], region) {
   const text = element('span', 'channel-text');
   const note = element('span', 'channel-note', name);
   text.append(element('span', 'channel-name', channel), note);
-  const glyph = element('span', 'channel-play', '▶');
-  glyph.setAttribute('aria-hidden', 'true');
-  button.append(logo, text, glyph);
+  button.append(logo, text);
   channelButtons.set(key, button);
   channelNotes.set(key, {element: note, initialTitle: name});
   return button;
