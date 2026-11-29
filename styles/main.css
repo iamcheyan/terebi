@@ -124,6 +124,7 @@ a:hover { color: var(--accent); }
 .theme-options .ui-button { min-height: 44px; padding: .25rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; text-align: center; font-size: .85rem; }
 .theme-options .ui-button:hover { background: var(--surface); }
 .theme-options .ui-button[aria-pressed='true'] { border-color: var(--accent); background: var(--selected); font-weight: 700; }
+.history-note { margin: .4rem .25rem .75rem; color: var(--quiet); font-size: .75rem; line-height: 1.5; }
 .settings-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .45rem; }
 .settings-actions .ui-button { min-height: 44px; padding: .35rem .55rem; border: 0; border-radius: var(--control-radius); background: transparent; text-align: start; font-size: .85rem; }
 .settings-actions .ui-button:not(:disabled):hover { background: var(--panel); }

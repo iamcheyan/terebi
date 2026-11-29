@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=keyboard-1';
+import {groups} from './channels.js?v=recent-history-1';
 
 const videos = [];
 
@@ -25,6 +25,59 @@ let position = 0;
 let player;
 let playerAPI;
 let loadVersion = 0;
+const HISTORY_KEY = 'terebi-play-history';
+const RECENT_LIMIT = 20;
+const recentVideoIds = [];
+const playedThisCycle = new Set();
+
+try {
+  const stored = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+  const recent = Array.isArray(stored) ? stored : stored.recent;
+  if (Array.isArray(recent)) recentVideoIds.push(...recent.filter(id => typeof id === 'string').slice(0, RECENT_LIMIT));
+  const cycle = Array.isArray(stored) ? stored : stored.cycle;
+  if (Array.isArray(cycle)) for (const id of cycle) if (typeof id === 'string') playedThisCycle.add(id);
+  // Merge the earlier recent-only format during migration.
+  for (const id of recentVideoIds) playedThisCycle.add(id);
+} catch {
+  // The default still works when browser storage is blocked or malformed.
+}
+
+function savePlaybackHistory() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify({recent: recentVideoIds, cycle: [...playedThisCycle]}));
+  } catch {
+    // Random selection still avoids repeats until this page is closed.
+  }
+}
+
+function rememberVideo(id) {
+  const previous = recentVideoIds.indexOf(id);
+  if (previous !== -1) recentVideoIds.splice(previous, 1);
+  recentVideoIds.unshift(id);
+  recentVideoIds.length = Math.min(recentVideoIds.length, RECENT_LIMIT);
+  playedThisCycle.add(id);
+  savePlaybackHistory();
+}
+
+function pickUnwatchedVideo(pool, {avoidCurrent = false} = {}) {
+  const currentId = videos[position]?.id;
+  const available = videos.map((_, index) => index);
+  let candidates = pool.filter(index => !playedThisCycle.has(videos[index].id) && (!avoidCurrent || videos[index].id !== currentId));
+  if (!candidates.length) {
+    // Preserve the chosen channel when it still has unseen episodes; otherwise use any unseen channel.
+    candidates = available.filter(index => !playedThisCycle.has(videos[index].id) && (!avoidCurrent || videos[index].id !== currentId));
+  }
+  if (!candidates.length) {
+    // Every listed video has played; begin another cycle without immediately repeating the current one.
+    playedThisCycle.clear();
+    if (currentId) playedThisCycle.add(currentId);
+    savePlaybackHistory();
+    candidates = pool.filter(index => !avoidCurrent || videos[index].id !== currentId);
+    if (!candidates.length) candidates = available.filter(index => videos[index].id !== currentId);
+  }
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  return chosen;
+}
 
 const watchURL = (id) => `https://www.youtube.com/watch?v=${id}`;
 
@@ -90,11 +143,10 @@ async function playAt(index, {autoplay = true} = {}) {
     if (version !== loadVersion) return;
     player = new yt.Player(frame, {events: {
       onStateChange: (event) => {
-        if (version !== loadVersion || autoNext.getAttribute('aria-checked') !== 'true' || event.data !== yt.PlayerState.ENDED) return;
-        if (!playAnotherVideo()) {
-          if (position + 1 < videos.length) void playAt(position + 1);
-          else status.textContent = 'リストの最後です。';
-        }
+        if (version !== loadVersion) return;
+        if (event.data === yt.PlayerState.PLAYING) rememberVideo(id);
+        if (autoNext.getAttribute('aria-checked') !== 'true' || event.data !== yt.PlayerState.ENDED) return;
+        if (!playAnotherVideo()) status.textContent = '再生できる動画がありません。';
       },
       onError: () => {
         if (version === loadVersion) status.textContent = '埋め込みで再生できない場合は、YouTube で開いてください。';
@@ -109,9 +161,10 @@ async function playAt(index, {autoplay = true} = {}) {
 }
 
 function playAnotherVideo() {
-  const candidates = channelVideos.get(videos[position].key).filter(index => index !== position);
-  if (!candidates.length) return false;
-  void playAt(candidates[Math.floor(Math.random() * candidates.length)]);
+  const channelPool = channelVideos.get(videos[position].key);
+  const pool = channelPool.length > 1 ? channelPool : videos.map((_, index) => index);
+  if (pool.length < 2) return false;
+  void playAt(pickUnwatchedVideo(pool, {avoidCurrent: true}));
   return true;
 }
 
@@ -151,7 +204,8 @@ function navigateChannels(direction) {
     target = visible[current < 0 ? (direction > 0 ? 0 : visible.length - 1) : (current + direction + visible.length) % visible.length];
   }
   const [key, button] = target;
-  void playAt(channelVideos.get(key)[0]);
+  const pool = channelVideos.get(key);
+  void playAt(pickUnwatchedVideo(pool, {avoidCurrent: true}));
   if (expandPlayer.getAttribute('aria-pressed') === 'false') button.scrollIntoView({block: 'nearest'});
 }
 
@@ -235,7 +289,8 @@ function channelRow([key, channel, uploads], region) {
   const button = element('button', 'ui-button channel-button');
   button.type = 'button';
   button.addEventListener('click', () => {
-    if (videos[position].key !== key || !playAnotherVideo()) void playAt(index);
+    if (videos[position].key !== key) void playAt(pickUnwatchedVideo(channelVideos.get(key)));
+    else playAnotherVideo();
   });
   const logo = element('img', 'channel-logo');
   logo.alt = '';
