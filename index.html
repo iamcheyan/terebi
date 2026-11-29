@@ -3,65 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="日本の放送局がYouTubeで公開している動画を、公式プレーヤーで続けて観られる非公式ガイドです。">
+  <meta name="description" content="日本の放送局の動画を YouTube の公式プレーヤーで視聴できる非公式ガイドです。">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Terebi — YouTubeで見つける、テレビの動画</title>
+  <title>Terebi — 日本の放送局の動画を観る</title>
   <link rel="icon" type="image/svg+xml" href="static/terebi.svg">
-  <link rel="stylesheet" href="styles/main.css?v=watch-1">
-  <script src="scripts/main.js?v=watch-1" type="module"></script>
+  <link rel="stylesheet" href="styles/main.css?v=channels-1">
+  <script src="scripts/main.js?v=channels-1" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">メインコンテンツへ</a>
   <header class="masthead">
     <div class="shell bar">
       <a class="brand" href="./"><img src="static/terebi.svg" width="38" height="38" alt="">Terebi</a>
-      <span class="bar-label">日本の放送局・動画ガイド</span>
-      <nav aria-label="サイト"><a href="about.html">このサイトについて <span aria-hidden="true">↗</span></a></nav>
+      <span class="bar-label">非公式 YouTube ガイド</span>
+      <button class="settings-button" id="open-settings" type="button" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span>設定</span>
+      </button>
     </div>
   </header>
-  <main class="shell" id="main">
-    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> UNOFFICIAL YOUTUBE GUIDE</p>
-        <h1 id="page-title">日本のテレビを、<br><em>YouTube</em> で観る。</h1>
-        <p class="lead">日本の放送局が YouTube に投稿した動画を集めた非公式ガイドです。動画を選ぶと、YouTube の公式プレーヤーで続けて視聴できます。</p>
+  <main class="shell layout" id="main">
+    <section class="watch" aria-label="動画プレーヤー">
+      <div class="screen" id="screen">
+        <noscript><p>視聴には JavaScript が必要です。<a href="https://www.youtube.com/">YouTube を開く</a></p></noscript>
       </div>
-      <div class="intro-note">
-        <span class="note-label">視聴について</span>
-        <p>ログイン不要。<br>動画は YouTube から再生されます。</p>
-        <a href="about.html">掲載方針を読む <span aria-hidden="true">↗</span></a>
+      <div class="watch-info" id="playing-info">
+        <h1 id="playing-title"></h1>
+        <p class="metadata" id="playing-channel"></p>
       </div>
+      <div class="watch-actions">
+        <button type="button" id="previous" disabled>← 前の動画</button>
+        <button type="button" id="next" disabled>次の動画 →</button>
+        <a id="original" rel="external noreferrer">YouTube で開く ↗</a>
+      </div>
+      <p class="play-status" id="play-status" role="status"></p>
     </section>
-    <section class="directory" aria-labelledby="directory-title">
-      <div class="section-head"><div><p class="kicker">VIDEO DIRECTORY</p><h2 id="directory-title">動画を探す</h2></div><p id="result" role="status"></p></div>
-      <div class="toolbar">
-        <div class="filters" id="filters" role="group" aria-label="ジャンル">
-          <button type="button" data-category="all" aria-pressed="true">すべて</button>
-          <button type="button" data-category="news" aria-pressed="false">ニュース</button>
-          <button type="button" data-category="shows" aria-pressed="false">番組・予告</button>
-          <button type="button" data-category="local" aria-pressed="false">地域・特集</button>
-        </div>
-        <label class="search" for="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg><span class="sr-only">動画・放送局を検索</span><input type="search" id="search" placeholder="動画・放送局を検索" autocomplete="off"></label>
-      </div>
-      <section class="watch" id="watch" aria-labelledby="playing-title" hidden>
-        <div class="screen" id="screen"></div>
-        <div class="watch-info">
-          <p class="kicker">NOW PLAYING</p>
-          <h3 id="playing-title" tabindex="-1"></h3>
-          <p class="metadata" id="playing-channel"></p>
-          <p id="play-status" role="status"></p>
-          <div class="watch-actions">
-            <button type="button" id="previous">← 前の動画</button>
-            <button type="button" id="next">次の動画 →</button>
-            <a id="original" rel="external noreferrer">YouTube で開く ↗</a>
-          </div>
-        </div>
-      </section>
-      <div class="grid" id="videos"></div>
-      <p class="empty" id="empty" hidden>該当する動画が見つかりません。検索語やジャンルを変えてください。</p>
-      <noscript><p>一覧の表示には JavaScript が必要です。<a href="https://www.youtube.com/">YouTube を開く</a></p></noscript>
-    </section>
+    <nav class="channels" id="channels" aria-labelledby="channel-title">
+      <h2 id="channel-title">チャンネル</h2>
+      <div id="channel-list" class="channel-list"></div>
+    </nav>
   </main>
-  <footer class="shell footer"><span><strong>Terebi</strong> — 独立した非公式 YouTube ガイド</span><span>動画の権利は各権利者に帰属します。</span></footer>
+  <footer class="shell footer"><a href="about.html">このサイトについて</a><span>動画の権利は各権利者に帰属します。</span></footer>
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">設定</h2>
+      <form method="dialog"><button type="submit" id="close-settings" aria-label="設定を閉じる" autofocus>×</button></form>
+    </div>
+    <label class="option"><input type="checkbox" id="show-info" checked><span>下部情報バーを表示</span></label>
+    <label class="option"><input type="checkbox" id="auto-next" checked><span>次の動画を自動再生</span></label>
+  </dialog>
 </body>
 </html>

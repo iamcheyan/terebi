@@ -15,17 +15,16 @@ const videos = [
   ['faAMrFxNA_U', '家族で日本を巡る「旅育」', 'ABCテレビニュース', 'local', '近畿', 'sand'],
 ];
 
-const grid = document.getElementById('videos');
-const search = document.getElementById('search');
-const filters = Array.from(document.querySelectorAll('#filters button'));
-const watch = document.getElementById('watch');
 const screen = document.getElementById('screen');
 const title = document.getElementById('playing-title');
 const status = document.getElementById('play-status');
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');
-let category = 'all';
-let queue = [];
+const info = document.getElementById('playing-info');
+const autoNext = document.getElementById('auto-next');
+const settings = document.getElementById('settings');
+const channelButtons = new Map();
+const channelNotes = new Map();
 let position = 0;
 let player;
 let playerAPI;
@@ -57,14 +56,14 @@ function loadPlayerAPI() {
   return playerAPI;
 }
 
-async function playAt(index, focus = false) {
-  if (index < 0 || index >= queue.length) return;
+async function playAt(index, {autoplay = true, reveal = false} = {}) {
+  if (index < 0 || index >= videos.length) return;
   position = index;
-  const [id, name, channel] = queue[index];
+  const [id, name, channel, genre, region] = videos[index];
   const version = ++loadVersion;
   player?.destroy();
   player = undefined;
-  const params = new URLSearchParams({autoplay: '1', playsinline: '1', enablejsapi: '1', origin: location.origin, rel: '0'});
+  const params = new URLSearchParams({autoplay: autoplay ? '1' : '0', playsinline: '1', enablejsapi: '1', origin: location.origin, rel: '0'});
   const frame = document.createElement('iframe');
   frame.id = `youtube-player-${version}`;
   frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
@@ -74,23 +73,25 @@ async function playAt(index, focus = false) {
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   screen.replaceChildren(frame);
   title.textContent = name;
-  document.getElementById('playing-channel').textContent = `${channel} · ${index + 1} / ${queue.length}`;
+  document.getElementById('playing-channel').textContent = `${channel} · ${region} · ${labels[genre]}`;
   document.getElementById('original').href = watchURL(id);
   status.textContent = '';
   previous.disabled = index === 0;
-  next.disabled = index === queue.length - 1;
-  watch.hidden = false;
-  if (focus) {
-    title.focus({preventScroll: true});
-    watch.scrollIntoView({block: 'start'});
+  next.disabled = index === videos.length - 1;
+  for (const [channelName, button] of channelButtons) {
+    if (channelName === channel) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+    const {element, initialTitle} = channelNotes.get(channelName);
+    element.textContent = channelName === channel ? name : initialTitle;
   }
+  if (reveal) screen.scrollIntoView({block: 'nearest'});
   try {
     const yt = await loadPlayerAPI();
     if (version !== loadVersion) return;
     player = new yt.Player(frame, {events: {
       onStateChange: (event) => {
-        if (version !== loadVersion || event.data !== yt.PlayerState.ENDED) return;
-        if (position + 1 < queue.length) void playAt(position + 1);
+        if (version !== loadVersion || !autoNext.checked || event.data !== yt.PlayerState.ENDED) return;
+        if (position + 1 < videos.length) void playAt(position + 1);
         else status.textContent = 'リストの最後です。';
       },
       onError: () => {
@@ -107,6 +108,10 @@ async function playAt(index, focus = false) {
 
 previous.addEventListener('click', () => void playAt(position - 1));
 next.addEventListener('click', () => void playAt(position + 1));
+document.getElementById('open-settings').addEventListener('click', () => settings.showModal());
+document.getElementById('show-info').addEventListener('change', (event) => {
+  info.hidden = !event.currentTarget.checked;
+});
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -115,45 +120,22 @@ function element(tag, className, text) {
   return node;
 }
 
-function card([, title, channel, genre, region, theme], index, visible) {
-  const article = element('article', 'card');
-  const link = element('button', 'video-link');
-  link.type = 'button';
-  link.addEventListener('click', () => {
-    queue = visible;
-    void playAt(index, true);
-  });
-  const art = element('span', `cover ${theme}`);
-  art.setAttribute('aria-hidden', 'true');
-  art.append(element('span', 'cover-index', String(index + 1).padStart(2, '0')),
-    element('span', 'cover-region', region), element('span', 'cover-icon', '▶'));
-  const heading = element('span', 'video-title', title);
-  const metadata = element('span', 'metadata', `${channel} · ${labels[genre]}`);
-  link.append(art, heading, metadata, element('span', 'outbound', 'ここで再生'));
-  article.append(link);
-  return article;
+const channelList = document.getElementById('channel-list');
+for (const [index, [, name, channel, , region, theme]] of videos.entries()) {
+  if (channelButtons.has(channel)) continue;
+  const button = element('button', 'channel-button');
+  button.type = 'button';
+  button.addEventListener('click', () => void playAt(index, {reveal: true}));
+  const marker = element('span', `channel-marker ${theme}`, region);
+  marker.setAttribute('aria-hidden', 'true');
+  const text = element('span', 'channel-text');
+  const note = element('span', 'channel-note', name);
+  text.append(element('span', 'channel-name', channel), note);
+  const glyph = element('span', 'channel-play', '▶');
+  glyph.setAttribute('aria-hidden', 'true');
+  button.append(marker, text, glyph);
+  channelButtons.set(channel, button);
+  channelNotes.set(channel, {element: note, initialTitle: name});
+  channelList.append(button);
 }
-
-function render() {
-  const terms = search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/u).filter(Boolean);
-  const visible = videos.filter((item) => {
-    const [, title, channel, genre, region] = item;
-    if (category !== 'all' && category !== genre) return false;
-    const text = `${title} ${channel} ${region} ${labels[genre]}`.normalize('NFKC').toLowerCase();
-    return terms.every((term) => text.includes(term));
-  });
-  const cards = visible.map((item, index) => card(item, index, visible));
-  grid.replaceChildren(...cards);
-  document.getElementById('empty').hidden = cards.length !== 0;
-  document.getElementById('result').textContent = `${cards.length} 件`;
-}
-
-for (const filter of filters) {
-  filter.addEventListener('click', () => {
-    category = filter.dataset.category;
-    for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
-    render();
-  });
-}
-search.addEventListener('input', render);
-render();
+void playAt(0, {autoplay: false});
