@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=recent-history-1';
+import {groups} from './channels.js?v=refined-filter-1';
 
 const videos = [];
 
