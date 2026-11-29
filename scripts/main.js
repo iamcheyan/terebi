@@ -1,4 +1,5 @@
-import {groups} from './channels.js?v=refined-filter-1';
+import {groups} from './channels.js?v=custom-channels-2';
+import {groups as customGroups} from './custom-channels.js?v=custom-channels-2';
 
 const videos = [];
 
@@ -307,37 +308,38 @@ function channelRow([key, channel, uploads], region) {
   return button;
 }
 
-function makeFilterChoice(region, label = region) {
+function makeFilterChoice(value, label = value) {
   const choice = element('button', 'ui-button filter-choice', label);
   choice.type = 'button';
-  choice.setAttribute('aria-pressed', String(region === selectedRegion));
+  choice.setAttribute('aria-pressed', String(value === selectedRegion));
   choice.addEventListener('click', () => {
-    selectedRegion = region;
+    selectedRegion = value;
     document.getElementById('filter-value').textContent = label;
-    for (const [value, button] of filterChoices) button.setAttribute('aria-pressed', String(value === region));
+    for (const [optionValue, button] of filterChoices) button.setAttribute('aria-pressed', String(optionValue === value));
     for (const {section, subsections} of sections) {
-      for (const entry of subsections) entry.subsection.hidden = Boolean(region && entry.region !== region);
+      for (const entry of subsections) entry.subsection.hidden = Boolean(value && entry.filterValue !== value);
       section.hidden = subsections.every(({subsection}) => subsection.hidden);
     }
     channelList.scrollTop = 0;
     filterPanel.close();
   });
-  filterChoices.set(region, choice);
+  filterChoices.set(value, choice);
   return choice;
 }
 
 filterOptions.append(makeFilterChoice('', 'すべての系列・地域'));
-for (const [group, regions] of groups) {
+for (const [group, regions] of [...groups, ...customGroups]) {
   const section = element('section', 'channel-section');
   section.append(element('h3', 'channel-group-title', group));
   const options = element('div', 'filter-group');
   options.append(element('h3', 'ui-label', group));
   const subsections = [];
   for (const [region, rows] of regions) {
-    options.append(makeFilterChoice(region));
+    const filterValue = `${group} / ${region}`;
+    options.append(makeFilterChoice(filterValue, filterValue));
     const subsection = element('div', 'channel-subgroup');
     subsection.append(element('h4', 'channel-region-title', region), ...rows.map(row => channelRow(row, region)));
-    subsections.push({region, subsection});
+    subsections.push({filterValue, subsection});
     section.append(subsection);
   }
   filterOptions.append(options);
