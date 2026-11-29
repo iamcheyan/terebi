@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=video-url-1';
+import {groups} from './channels.js?v=quick-play-1';
 
 const videos = [];
 
@@ -12,6 +12,12 @@ const videoSource = document.getElementById('video-source');
 const videoURL = document.getElementById('video-url');
 const autoNext = document.getElementById('auto-next');
 const settings = document.getElementById('settings');
+const playlist = document.getElementById('playlist');
+const playlistList = document.getElementById('playlist-list');
+const randomVideo = document.getElementById('random-video');
+const openPlaylist = document.getElementById('open-playlist');
+const expandPlayer = document.getElementById('expand-player');
+const channelVideos = new Map();
 const channelButtons = new Map();
 const channelNotes = new Map();
 let position = 0;
@@ -71,6 +77,9 @@ async function playAt(index, {autoplay = true} = {}) {
   status.textContent = '';
   previous.disabled = index === 0;
   next.disabled = index === videos.length - 1;
+  randomVideo.disabled = channelVideos.get(key).length < 2;
+  openPlaylist.disabled = false;
+  if (playlist.open) renderPlaylist();
   for (const [channelKey, button] of channelButtons) {
     if (channelKey === key) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
@@ -83,8 +92,10 @@ async function playAt(index, {autoplay = true} = {}) {
     player = new yt.Player(frame, {events: {
       onStateChange: (event) => {
         if (version !== loadVersion || !autoNext.checked || event.data !== yt.PlayerState.ENDED) return;
-        if (position + 1 < videos.length) void playAt(position + 1);
-        else status.textContent = 'リストの最後です。';
+        if (!playAnotherVideo()) {
+          if (position + 1 < videos.length) void playAt(position + 1);
+          else status.textContent = 'リストの最後です。';
+        }
       },
       onError: () => {
         if (version === loadVersion) status.textContent = '埋め込みで再生できない場合は、YouTube で開いてください。';
@@ -98,8 +109,73 @@ async function playAt(index, {autoplay = true} = {}) {
   }
 }
 
+function playAnotherVideo() {
+  const candidates = channelVideos.get(videos[position].key).filter(index => index !== position);
+  if (!candidates.length) return false;
+  void playAt(candidates[Math.floor(Math.random() * candidates.length)]);
+  return true;
+}
+
+function renderPlaylist() {
+  const {key, channel} = videos[position];
+  document.getElementById('playlist-channel').textContent = channel;
+  playlistList.replaceChildren(...channelVideos.get(key).map(index => {
+    const item = document.createElement('li');
+    const button = element('button', 'playlist-video', videos[index].name);
+    button.type = 'button';
+    if (index === position) button.setAttribute('aria-current', 'true');
+    button.addEventListener('click', () => {
+      playlist.close();
+      void playAt(index);
+    });
+    item.append(button);
+    return item;
+  }));
+}
+
+function setExpanded(expanded) {
+  document.body.classList.toggle('player-expanded', expanded);
+  expandPlayer.setAttribute('aria-pressed', String(expanded));
+  expandPlayer.textContent = expanded ? '画面を戻す' : '画面を拡大';
+}
+
+function navigateChannels(direction) {
+  const visible = [...channelButtons].filter(([, button]) => !button.closest('[hidden]'));
+  if (!visible.length) return;
+  const current = visible.findIndex(([key]) => key === videos[position].key);
+  let target;
+  if (direction === 'random') {
+    const candidates = visible.filter((_, index) => index !== current);
+    if (!candidates.length) return;
+    target = candidates[Math.floor(Math.random() * candidates.length)];
+  } else {
+    target = visible[current < 0 ? (direction > 0 ? 0 : visible.length - 1) : (current + direction + visible.length) % visible.length];
+  }
+  const [key, button] = target;
+  void playAt(channelVideos.get(key)[0]);
+  if (expandPlayer.getAttribute('aria-pressed') === 'false') button.scrollIntoView({block: 'nearest'});
+}
+
 previous.addEventListener('click', () => void playAt(position - 1));
 next.addEventListener('click', () => void playAt(position + 1));
+randomVideo.addEventListener('click', playAnotherVideo);
+openPlaylist.addEventListener('click', () => {
+  renderPlaylist();
+  playlist.showModal();
+});
+expandPlayer.addEventListener('click', () => setExpanded(expandPlayer.getAttribute('aria-pressed') === 'false'));
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || settings.open || playlist.open) return;
+  if (event.key === 'Escape' && expandPlayer.getAttribute('aria-pressed') === 'true') {
+    setExpanded(false);
+    return;
+  }
+  if (event.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (event.key === 'j') navigateChannels(1);
+  else if (event.key === 'k') navigateChannels(-1);
+  else if (event.key === 'r') navigateChannels('random');
+  else if (event.key === 'n') playAnotherVideo();
+});
 document.getElementById('open-settings').addEventListener('click', () => settings.showModal());
 document.getElementById('show-info').addEventListener('change', (event) => {
   info.hidden = !event.currentTarget.checked;
@@ -119,11 +195,16 @@ const sections = [];
 function channelRow([key, channel, uploads], region) {
   const index = videos.length;
   const [, name] = uploads[0];
-  for (const [id, name] of uploads) videos.push({id, name, channel, key, region});
+  channelVideos.set(key, uploads.map(([id, name], offset) => {
+    videos.push({id, name, channel, key, region});
+    return index + offset;
+  }));
 
   const button = element('button', 'channel-button');
   button.type = 'button';
-  button.addEventListener('click', () => void playAt(index));
+  button.addEventListener('click', () => {
+    if (videos[position].key !== key || !playAnotherVideo()) void playAt(index);
+  });
   const logo = element('img', 'channel-logo');
   logo.alt = '';
   logo.src = `static/channels/${key}.jpg`;

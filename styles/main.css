@@ -49,6 +49,10 @@ a:hover { color: var(--accent); }
 .watch-actions button:disabled { color: var(--quiet); opacity: .7; cursor: default; }
 .watch-actions a { color: var(--accent); text-decoration: none; }
 .watch-actions a:hover { text-decoration: underline; }
+#random-video:not(:disabled) { color: var(--accent); border-color: currentColor; font-weight: 650; }
+.watch-page.player-expanded .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.watch-page.player-expanded .channels { display: none; }
+.player-expanded .screen { flex: 1 1 0; height: auto; }
 .channel-header { flex: none; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 .channels h2 { margin: 0 0 .4rem; font-size: 1.1rem; line-height: 1.4; }
 .channel-header select { width: 100%; min-height: 36px; padding: .3rem .45rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); color: var(--ink); font: inherit; font-size: .8rem; }
@@ -73,6 +77,12 @@ a:hover { color: var(--accent); }
 .channel-button[aria-current="true"] .channel-play { color: var(--accent); }
 .settings { width: min(24rem, 100% - 2rem); padding: 1rem 1.15rem; color: var(--ink); background: var(--base); border: 1px solid var(--line); border-radius: .8rem; }
 .settings::backdrop { background: rgb(0 0 0 / .48); }
+.playlist { width: min(34rem, 100% - 2rem); max-height: 85dvh; overflow-y: auto; }
+#playlist-list { padding-inline-start: 1.6rem; margin-bottom: 0; }
+#playlist-list li + li { margin-top: .35rem; }
+.playlist-video { display: block; width: 100%; min-height: 44px; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--base); text-align: start; overflow-wrap: anywhere; }
+.playlist-video:hover { background: var(--panel); }
+.playlist-video[aria-current="true"] { border-color: var(--accent); background: var(--selected); }
 .settings-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .35rem; }
 .settings-head h2 { margin: 0; font-size: 1.25rem; }
 .settings-head button { width: 44px; height: 44px; border: 0; border-radius: .5rem; background: var(--panel); font-size: 1.25rem; }
@@ -97,7 +107,7 @@ a:hover { color: var(--accent); }
 @media (max-height: 440px) and (min-width: 48.001rem), (max-height: 535px) and (max-width: 48rem) {
   .watch-page { height: auto; min-height: 100dvh; }
   .layout { grid-template-rows: auto; }
-  .screen { flex: none; height: max(200px, 42dvh); }
+  .screen, .player-expanded .screen { flex: none; height: max(200px, 42dvh); }
   .channel-list { max-height: 45dvh; }
 }
 @media (max-width: 28rem) {
@@ -106,4 +116,13 @@ a:hover { color: var(--accent); }
   .brand { font-size: 1.23rem; gap: .35rem; }
   .brand img { width: 32px; height: 32px; }
   .settings-button { padding-inline: .45rem; }
+  .watch-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; margin-top: .5rem; }
+  .watch-actions button, .watch-actions a { min-width: 0; padding-inline: .15rem; font-size: .72rem; }
+  .watch-info { margin-top: .5rem; }
+  .metadata { font-size: .76rem; }
+}
+@media (max-width: 48rem) and (min-height: 536px) and (max-height: 660px) {
+  .screen { height: min(56vw, 25dvh); }
+  .watch-info h1 { -webkit-line-clamp: 1; }
+  .play-status:not(:empty) { margin-top: .3rem; font-size: .75rem; }
 }
