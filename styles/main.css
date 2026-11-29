@@ -23,33 +23,28 @@ a:hover { color: var(--accent); }
 .bar { min-height: 4rem; display: flex; gap: .9rem; align-items: center; }
 .brand { display: inline-flex; gap: .55rem; align-items: center; font-size: 1.45rem; font-weight: 850; letter-spacing: -.055em; text-decoration: none; }
 .brand img { flex: none; }
-.bar-label { color: var(--quiet); font-size: .75rem; }
-.settings-button { margin-inline-start: auto; }
-.settings-button, .watch-actions button, .watch-actions a {
+.settings-button {
+  margin-inline-start: auto; flex: none;
   display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
-  min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: .55rem;
-  background: var(--base); font-size: .85rem;
+  min-height: 44px; padding: .35rem .55rem; border: 0; border-radius: .4rem;
+  background: transparent; font-size: .8rem;
 }
-.settings-button:hover, .watch-actions button:not(:disabled):hover, .watch-actions a:hover { background: var(--panel); }
+.settings-button:hover { background: var(--panel); }
+.watch-page .brand { flex: none; }
+.watch-info { flex: 1; min-width: 0; padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
+.watch-info h1 { margin: 0 0 .15rem; font-size: .9rem; font-weight: 650; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.watch-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; color: var(--quiet); font-size: .75rem; line-height: 1.35; }
+.watch-meta a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .18em; }
 .watch-page { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .layout { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem); grid-template-rows: minmax(0, 1fr); gap: clamp(.85rem, 2vw, 1.5rem); padding-block: .9rem; }
 .watch-page .shell { width: calc(100% - 3rem); }
 .watch, .channels { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .screen { width: 100%; flex: 1 1 0; min-height: 0; background: #151515; color: #fff; overflow: hidden; border-radius: .55rem; }
-.watch-info, .watch-actions, .play-status { flex: none; }
 .screen iframe { display: block; width: 100%; height: 100%; border: 0; }
 .screen p { padding: .5rem 1rem; }
-.watch-info { margin-top: .85rem; overflow-wrap: anywhere; }
-.watch-info h1 { margin: 0 0 .25rem; font-size: clamp(1rem, 2vw, 1.45rem); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.metadata, .play-status { color: var(--quiet); margin: 0; font-size: .86rem; }
-.source-url { margin-top: .2rem; }
-.source-url a { color: var(--accent); text-underline-offset: .18em; }
-.play-status:not(:empty) { margin-top: .65rem; }
-.watch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
-.watch-actions button:disabled { color: var(--quiet); opacity: .7; cursor: default; }
-.watch-actions a { color: var(--accent); text-decoration: none; }
-.watch-actions a:hover { text-decoration: underline; }
-#random-video:not(:disabled) { color: var(--accent); border-color: currentColor; font-weight: 650; }
+.metadata, .play-status { color: var(--quiet); margin: 0; font-size: .8rem; }
+.play-status { flex: none; }
+.play-status:not(:empty) { margin-top: .35rem; }
 .watch-page.player-expanded .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .watch-page.player-expanded .channels { display: none; }
 .player-expanded .screen { flex: 1 1 0; height: auto; }
@@ -88,6 +83,10 @@ a:hover { color: var(--accent); }
 .settings-head button { width: 44px; height: 44px; border: 0; border-radius: .5rem; background: var(--panel); font-size: 1.25rem; }
 .option { display: flex; gap: .7rem; align-items: center; min-height: 48px; border-top: 1px solid var(--line); cursor: pointer; }
 .option input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
+.settings-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; border-top: 1px solid var(--line); padding-top: .35rem; }
+.settings-actions button { min-height: 44px; padding: .35rem .5rem; border: 0; border-radius: .4rem; background: transparent; text-align: start; font-size: .85rem; }
+.settings-actions button:not(:disabled):hover { background: var(--panel); }
+.settings-actions button:disabled { color: var(--quiet); opacity: .65; cursor: default; }
 .footer { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--quiet); display: flex; gap: .5rem 1rem; justify-content: space-between; flex-wrap: wrap; font-size: .8rem; }
 .watch-page .footer { padding-block: .35rem .45rem; }
 .policy { max-width: 48rem; padding-block: 3rem; }
@@ -99,6 +98,11 @@ a:hover { color: var(--accent); }
 .eyebrow { color: var(--accent); font: 700 .73rem/1.4 ui-monospace, monospace; letter-spacing: .12em; }
 @media (max-width: 48rem) {
   .shell, .watch-page .shell { width: calc(100% - 1.5rem); }
+  .watch-page .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; row-gap: 0; }
+  .watch-page .brand { justify-self: start; min-height: 44px; }
+  .settings-button { grid-column: 2; grid-row: 1; }
+  .watch-info { grid-column: 1 / -1; grid-row: 2; padding: 0 0 .45rem; border: 0; }
+  .watch-info h1 { font-size: .82rem; }
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .7rem; padding-block: .65rem; }
   .screen { flex: none; height: min(56vw, 33dvh); }
   .channels { border-top: 1px solid var(--line); padding-top: .5rem; }
@@ -112,17 +116,7 @@ a:hover { color: var(--accent); }
 }
 @media (max-width: 28rem) {
   .bar { min-height: 3.6rem; gap: .5rem; }
-  .bar-label { font-size: .64rem; }
   .brand { font-size: 1.23rem; gap: .35rem; }
   .brand img { width: 32px; height: 32px; }
   .settings-button { padding-inline: .45rem; }
-  .watch-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; margin-top: .5rem; }
-  .watch-actions button, .watch-actions a { min-width: 0; padding-inline: .15rem; font-size: .72rem; }
-  .watch-info { margin-top: .5rem; }
-  .metadata { font-size: .76rem; }
-}
-@media (max-width: 48rem) and (min-height: 536px) and (max-height: 660px) {
-  .screen { height: min(56vw, 25dvh); }
-  .watch-info h1 { -webkit-line-clamp: 1; }
-  .play-status:not(:empty) { margin-top: .3rem; font-size: .75rem; }
 }

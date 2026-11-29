@@ -1,4 +1,4 @@
-import {groups} from './channels.js?v=quick-play-1';
+import {groups} from './channels.js?v=compact-header-1';
 
 const videos = [];
 
@@ -8,7 +8,6 @@ const status = document.getElementById('play-status');
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');
 const info = document.getElementById('playing-info');
-const videoSource = document.getElementById('video-source');
 const videoURL = document.getElementById('video-url');
 const autoNext = document.getElementById('auto-next');
 const settings = document.getElementById('settings');
@@ -72,8 +71,6 @@ async function playAt(index, {autoplay = true} = {}) {
   document.getElementById('playing-channel').textContent = `${channel} · ${region}`;
   const url = watchURL(id);
   videoURL.href = videoURL.textContent = url;
-  videoSource.hidden = false;
-  document.getElementById('original').href = url;
   status.textContent = '';
   previous.disabled = index === 0;
   next.disabled = index === videos.length - 1;
@@ -156,14 +153,20 @@ function navigateChannels(direction) {
   if (expandPlayer.getAttribute('aria-pressed') === 'false') button.scrollIntoView({block: 'nearest'});
 }
 
-previous.addEventListener('click', () => void playAt(position - 1));
-next.addEventListener('click', () => void playAt(position + 1));
-randomVideo.addEventListener('click', playAnotherVideo);
-openPlaylist.addEventListener('click', () => {
+function addSettingsAction(button, action) {
+  button.addEventListener('click', () => {
+    settings.close();
+    action();
+  });
+}
+addSettingsAction(previous, () => void playAt(position - 1));
+addSettingsAction(next, () => void playAt(position + 1));
+addSettingsAction(randomVideo, playAnotherVideo);
+addSettingsAction(openPlaylist, () => {
   renderPlaylist();
   playlist.showModal();
 });
-expandPlayer.addEventListener('click', () => setExpanded(expandPlayer.getAttribute('aria-pressed') === 'false'));
+addSettingsAction(expandPlayer, () => setExpanded(expandPlayer.getAttribute('aria-pressed') === 'false'));
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || settings.open || playlist.open) return;
   if (event.key === 'Escape' && expandPlayer.getAttribute('aria-pressed') === 'true') {
