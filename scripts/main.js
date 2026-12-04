@@ -1,5 +1,5 @@
-import {groups} from './channels.js?v=chill-mori-1';
-import {groups as customGroups} from './custom-channels.js?v=chill-mori-1';
+import {groups} from './channels.js?v=chiii-fanart-1';
+import {groups as customGroups} from './custom-channels.js?v=chiii-fanart-1';
 
 const videos = [];
 

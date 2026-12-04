@@ -134,4 +134,9 @@ export const groups = [
       ["custom-chill-mori-bgm","Chill Mori BGM",[["Dmd6nHjpPPw","【あつ森BGM】爽やかな冬の朝⛄️Winter Morning Jazz & 自然の環境音｜作業・勉強・リラックス【ACNH】"],["uBxuxT_uA6A","【あつ森BGM】おうちで過ごすクリスマス🎄Cozy Christmas Jazz & 暖炉の焚き火の環境音｜作業・勉強・リラックス用【ACNH】"],["408cvaLdtqM","【あつ森BGM】眠れない夜に聴くやさしい音楽 ☁️💤 癒しのピアノとハープ｜睡眠導入・リラックス用【ACNH】"],["zsNginYeQx4","【あつ森BGM】陽だまりの植物カフェ🪴 優しいピアノジャズとカフェの環境音｜作業・勉強・リラックス用【ACNH】"],["6HMBKHbxBEY","【あつ森BGM】紅葉の露天風呂🍁 優しいピアノ音楽と温泉の水音｜睡眠・リラックス・作業用【ACNH】"],["xa_a6ISEBew","【あつ森BGM】のどかなりんご園🍎 温かいAcoustic Folk＆自然の環境音｜作業・勉強・リラックス用【ACNH】"]]],
     ]],
   ]],
+  ["ファン創作・カバー", [
+    ["アニメ・童謡カバー", [
+      ["custom-chiii-fanart","ちいかわファンアートch",[["RXmdkpXhZrc","【ちいかわ】気持ち戦隊☆ハチワレンジャー"],["-iXscv6vzfE","【ちいかわ】赤鼻のトナカイ"],["ClcS6CMM2Kg","【ちいかわ】ちいさい秋みつけた"],["FUHHS9exAWQ","【ちいかわ×ANA】今日はいい日 ✈️ ちいかわジェットで空の旅"],["zv7iIEyqEX0","【ちいかわ】おもちゃのチャチャチャ"],["L4ckzhwqPX0","【ちいかわ】シンデレラのスープ"]]],
+    ]],
+  ]],
 ];
