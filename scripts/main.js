@@ -1,5 +1,5 @@
-import {groups} from './channels.js?v=chiii-fanart-1';
-import {groups as customGroups} from './custom-channels.js?v=chiii-fanart-1';
+import {groups} from './channels.js?v=chiii-fanart-2';
+import {groups as customGroups} from './custom-channels.js?v=chiii-fanart-2';
 
 const videos = [];
 
@@ -192,6 +192,7 @@ async function playAt(index, {autoplay = true, startSeconds = 0} = {}) {
       onStateChange: (event) => {
         if (version !== loadVersion) return;
         if (event.data === yt.PlayerState.PLAYING) {
+          status.textContent = '';
           wasPlaying = true;
           rememberVideo(id);
           savePlaybackState();
